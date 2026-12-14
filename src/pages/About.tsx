@@ -1,5 +1,3 @@
-tsx
-// src/pages/About.tsx
 import { motion } from 'framer-motion';
 import { ZLogo } from '../components/ZLogo';
 import { Layers, GraduationCap, Ear } from 'lucide-react';
@@ -91,4 +89,3 @@ export const About = () => {
     </section>
   );
 };
-Используйте код с осторожностью.
