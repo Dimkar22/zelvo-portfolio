@@ -1,4 +1,3 @@
-tsx
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, ArrowRight } from 'lucide-react';
@@ -119,4 +118,3 @@ export const Pricing = () => {
     </section>
   );
 };
-Используйте код с осторожностью.
