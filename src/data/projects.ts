@@ -1,3 +1,4 @@
+ts
 export interface Project {
   id: number;
   title: string;
@@ -11,37 +12,45 @@ const basePath = import.meta.env.BASE_URL;
 export const projects: Project[] = [
   {
     id: 1,
-    title: 'Velto Messenger UI',
-    category: 'uiux',
-    image: `${basePath}projects/velto-cover.png`,
-    description: 'Концепция мессенджера нового поколения. Айдентика, UI-кит и презентация продукта.',
+    title: 'ZELVO Brand Identity',
+    category: 'branding',
+    image: `${basePath}projects/zelvo-identity.png`,
+    description: 'Разработка визуальной системы персонального бренда: геометрический знак, модульная сетка, неоновая палитра и носители.',
   },
   {
     id: 2,
-    title: 'Velto Mobile Interface',
-    category: 'uiux',
-    image: `${basePath}projects/velto-mockup.png`,
-    description: 'Дизайн основного экрана чата. Темная тема, неоновые акценты, фокус на приватности.',
+    title: 'KINETIC Streetwear & Posters',
+    category: 'branding',
+    image: `${basePath}projects/kinetic-posters.png`,
+    description: 'Серия типографических постеров и фирменный стиль для локального бренда уличной одежды. Работа с акцидентными шрифтами.',
   },
   {
     id: 3,
-    title: 'User Research: Messenger Needs',
-    category: 'research',
-    image: `${basePath}projects/velto-research.png`,
-    description: 'Анализ потребностей аудитории (N=100). Выявлены ключевые приоритеты: чаты (90%) и безопасность (82%).',
+    title: 'NOVA FinTech App',
+    category: 'uiux',
+    image: `${basePath}projects/nova-fintech.png`,
+    description: 'Концепт мобильного приложения для учета личных финансов и аналитики расходов. Темная тема, стеклянные карточки и UI-кит.',
   },
   {
     id: 4,
-    title: 'Research Insights & Data',
-    category: 'research',
-    image: `${basePath}projects/velto-results.png`,
-    description: 'Визуализация данных опроса. Инфографика для презентации продукта стейкхолдерам.',
+    title: 'CYBERDECK Game HUD & UI',
+    category: 'uiux',
+    image: `${basePath}projects/cyberdeck-hud.png`,
+    description: 'Проектирование игрового интерфейса, инвентаря и системы уведомлений для ролевого симулятора. Адаптация под разные экраны.',
   },
   {
     id: 5,
-    title: 'Velto Data Table',
+    title: 'UX-аудит мобильных интерфейсов',
     category: 'research',
-    image: `${basePath}projects/velto-data.png`,
-    description: 'Исходные данные опроса. Таблица результатов для прозрачности исследования.',
+    image: `${basePath}projects/ux-audit.png`,
+    description: 'Сравнительный анализ навигации и сценариев онбординга в 12 современных приложениях. Выявление паттернов снижения когнитивной нагрузки.',
+  },
+  {
+    id: 6,
+    title: 'Визуализация данных и инфографика',
+    category: 'research',
+    image: `${basePath}projects/data-infographics.png`,
+    description: 'Исследование восприятия сложных таблиц и графиков. Серия слайдов и дашбордов с акцентом на читаемость и иерархию.',
   },
 ];
+Используйте код с осторожностью.
