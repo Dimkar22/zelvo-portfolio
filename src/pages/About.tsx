@@ -5,7 +5,7 @@ import { Layers, GraduationCap, Ear } from 'lucide-react';
 export const About = () => {
   return (
     <section className="min-h-screen px-6 py-32 max-w-5xl mx-auto">
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         className="flex items-center gap-6 mb-16"
@@ -16,34 +16,34 @@ export const About = () => {
         </h1>
       </motion.div>
 
-      {/* Блок про тебя */}
+      {/* Основной блок */}
       <div className="grid md:grid-cols-2 gap-12 mb-20">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2 }}
           className="space-y-6"
         >
           <p className="text-xl text-gray-300 leading-relaxed">
-            Привет! Мне 17 лет, я студент 1 курса и графический дизайнер. 
-            Я слабослышащий, поэтому для меня визуальный язык — это основной способ общения. 
-            Именно это помогает мне создавать дизайн, который говорит сам за себя.
+            Привет! Я Дмитрий, студент направления графического дизайна. 
+            Я слабослышащий, поэтому визуальный язык для меня — основной способ общения и передачи смыслов. 
+            Это помогает создавать чистый дизайн, который считывается с первого взгляда.
           </p>
-          
+
           <div className="p-6 rounded-xl bg-zelvo-gray/50 border border-white/5">
             <div className="flex items-center gap-3 mb-3">
               <Layers className="text-zelvo-green w-5 h-5" />
               <h3 className="font-bold text-lg">Фокус: Айдентика и UI/UX</h3>
             </div>
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-gray-400 leading-relaxed">
               Развиваю собственную дизайн-практику под брендом ZELVO. Создаю логотипы, 
               фирменные стили, постеры и современные интерфейсы, уделяя особое внимание 
-              типографике и чистой композиции.
+              типографике, сетке и логике взаимодействия.
             </p>
           </div>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
@@ -53,34 +53,41 @@ export const About = () => {
             <GraduationCap className="text-zelvo-green w-6 h-6 mt-1 shrink-0" />
             <div>
               <h4 className="font-bold text-white">Образование</h4>
-              <p className="text-gray-400 text-sm">1 курс, Графический дизайн</p>
-              <p className="text-gray-500 text-xs mt-1">Постоянно учусь новому и экспериментирую со стилями.</p>
+              <p className="text-gray-400 text-sm">Графический дизайн</p>
+              <p className="text-gray-500 text-xs mt-1">
+                Изучаю композицию, типографику, брендинг и цифровое проектирование.
+              </p>
             </div>
           </div>
-          
+
           <div className="flex items-start gap-4">
             <Ear className="text-zelvo-green w-6 h-6 mt-1 shrink-0" />
             <div>
-              <h4 className="font-bold text-white">Особенности работы</h4>
-              <p className="text-gray-400 text-sm">
+              <h4 className="font-bold text-white">Формат работы</h4>
+              <p className="text-gray-400 text-sm leading-relaxed">
                 Слабослышащий. Предпочитаю текстовую коммуникацию (Telegram, Email). 
-                Всегда на связи и внимательно отношусь к деталям ТЗ.
+                Всегда на связи, внимательно фиксирую ТЗ и этапность правок.
               </p>
             </div>
           </div>
         </motion.div>
       </div>
 
-      {/* Навыки */}
-      <motion.div 
+      {/* Навыки и инструменты */}
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
       >
-        <h2 className="text-xl font-bold uppercase tracking-widest text-zelvo-green mb-8">Инструменты</h2>
+        <h2 className="text-xl font-bold uppercase tracking-widest text-zelvo-green mb-8">
+          Инструменты и направления
+        </h2>
         <div className="flex flex-wrap gap-3">
-          {['Figma', 'Pixco', 'Android Studio'].map((skill) => (
-            <span key={skill} className="px-4 py-2 rounded-full border border-white/10 text-sm hover:border-zelvo-green/50 hover:text-zelvo-green transition-colors">
+          {['Figma', 'Pixco', 'Android Studio', 'Бренд-айдентика', 'Типографика', 'UI/UX Дизайн'].map((skill) => (
+            <span
+              key={skill}
+              className="px-4 py-2 rounded-full border border-white/10 text-sm hover:border-zelvo-green/50 hover:text-zelvo-green transition-colors"
+            >
               {skill}
             </span>
           ))}
