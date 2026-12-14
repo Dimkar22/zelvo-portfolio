@@ -29,16 +29,16 @@ export const Home = () => {
 
   return (
     <section className="relative flex flex-col justify-center min-h-screen px-6 py-24 overflow-hidden">
-      {/* Фоновые градиенты */}
+            {/* Фоновые градиенты */}
       <div className="absolute inset-0 z-0 pointer-events-none bg-zelvo-dark/80 backdrop-blur-3xl">
         <motion.div
-          animate={{ x:, y: [1, -50, 1], opacity: [0.2, 0.5, 0.2] }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+          animate={{ scale: 1.15, opacity: 0.45 }}
+          transition={{ duration: 8, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
           className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-zelvo-green/10 rounded-full blur-[150px]"
         />
         <motion.div
-          animate={{ x: [1, -80, 1], y:, opacity: [0.1, 0.4, 0.1] }}
-          transition={{ duration: 25, repeat: Infinity, ease: 'linear', delay: 2 }}
+          animate={{ scale: 1.2, opacity: 0.35 }}
+          transition={{ duration: 10, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut', delay: 1 }}
           className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-emerald-500/10 rounded-full blur-[120px]"
         />
       </div>
