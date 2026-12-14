@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight, Send, Sparkles, Layers, Image as ImageIcon, ShoppingBag, FileText } from 'lucide-react';
 import { OrderModal } from '../components/OrderModal';
 
 const packages = [
@@ -24,39 +24,109 @@ const packages = [
   },
 ];
 
+const singleServices = [
+  {
+    name: 'Оформление соцсетей',
+    price: 'от 2 500 ₽',
+    desc: 'Обложка, аватар, шаблоны постов и сторис для Telegram-канала или сообщества VK.',
+    time: '2-3 дня',
+    icon: Layers,
+  },
+  {
+    name: 'Рекламные баннеры',
+    price: 'от 1 500 ₽',
+    desc: 'Креативы для таргетированной рекламы, сторис, анонсов и веб-сайтов (до 3 ресайзов).',
+    time: '1-2 дня',
+    icon: ImageIcon,
+  },
+  {
+    name: 'Карточки товаров',
+    price: 'от 1 200 ₽',
+    desc: 'Инфографика и слайды для Wildberries и Ozon с акцентом на преимущества товара.',
+    time: '1-3 дня',
+    icon: ShoppingBag,
+  },
+  {
+    name: 'Полиграфия и печать',
+    price: 'от 1 800 ₽',
+    desc: 'Дизайн визиток, флаеров, сертификатов, наклеек и плакатов с подготовкой в типографию.',
+    time: '2-4 дня',
+    icon: FileText,
+  },
+];
+const taskOptions = [
+  'Фирменный стиль / Логотип',
+  'Оформление соцсетей (VK / TG)',
+  'Рекламные баннеры',
+  'Карточки товаров (WB / Ozon)',
+  'Полиграфия / Визитки / Постеры',
+  'UI/UX дизайн интерфейса',
+];
+
+const assetOptions = [
+  'Есть только идея, нужно с нуля',
+  'Есть текст и примеры (референсы)',
+  'Есть логотип, нужно оформить носители',
+  'Нужен редизайн текущего оформления',
+];
+
+const deadlineOptions = [
+  'Срочно (1-2 дня)',
+  'В течение недели',
+  '1-2 недели, без спешки',
+  'Пока прицениваюсь',
+];
+
 export const Pricing = () => {
-  const [selectedPackage, setSelectedPackage] = useState<{name: string, price: string} | null>(null);
+  const [selectedPackage, setSelectedPackage] = useState<{ name: string; price: string } | null>(null);
+  const [briefTask, setBriefTask] = useState(taskOptions[0]);
+  const [briefAssets, setBriefAssets] = useState(assetOptions[0]);
+  const [briefDeadline, setBriefDeadline] = useState(deadlineOptions[1]);
+  const [briefNote, setBriefNote] = useState('');
+
+  const handleSendBrief = () => {
+    const lines = [
+      'Привет, Дмитрий! Хочу обсудить задачу по дизайну:',
+      `• Услуга: ${briefTask}`,
+      `• Исходники: ${briefAssets}`,
+      `• Сроки: ${briefDeadline}`,
+      briefNote.trim() ? `• Детали: ${briefNote.trim()}` : '',
+    ].filter(Boolean);
+
+    const url = `https://t.me{encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <section className="min-h-screen px-6 py-32 max-w-7xl mx-auto relative">
-      <motion.h1 
+      <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="text-5xl md:text-7xl font-black text-center mb-6 tracking-tight"
       >
-        ИНВЕСТИЦИЯ В <span className="text-zelvo-green">БРЕНД</span>
+        УСЛУГИ И <span className="text-zelvo-green">ЦЕНЫ</span>
       </motion.h1>
-      
-      <motion.p 
+
+      <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
         className="text-center text-gray-400 max-w-2xl mx-auto mb-20 text-lg"
       >
-        Прозрачные цены без скрытых платежей. Выберите пакет, который соответствует вашим задачам.
+        Прозрачные условия без скрытых платежей. Выберите комплексный пакет или отдельную задачу.
       </motion.p>
 
-      <div className="grid md:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-3 gap-8 mb-24">
         {packages.map((pkg, i) => (
           <motion.div
             key={pkg.name}
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 + i * 0.1 }}
-            whileHover={{ y: -10 }}
+            transition={{ delay: 0.2 + i * 0.1 }}
+            whileHover={{ y: -8 }}
             className={`relative p-8 rounded-2xl border backdrop-blur-sm flex flex-col ${
-              pkg.popular 
-                ? 'bg-zelvo-green/5 border-zelvo-green/50 shadow-[0_0_40px_rgba(57,255,139,0.1)]' 
+              pkg.popular
+                ? 'bg-zelvo-green/5 border-zelvo-green/50 shadow-[0_0_40px_rgba(57,255,139,0.1)]'
                 : 'bg-white/5 border-white/10 hover:border-white/20'
             }`}
           >
@@ -65,10 +135,8 @@ export const Pricing = () => {
                 Популярный выбор
               </div>
             )}
-            
             <h3 className="text-2xl font-black tracking-tight mb-2">{pkg.name}</h3>
             <p className="text-3xl font-bold text-zelvo-green mb-8">{pkg.price}</p>
-            
             <ul className="space-y-4 mb-8 flex-grow">
               {pkg.features.map((feature, j) => (
                 <li key={j} className="flex items-start gap-3 text-sm text-gray-300">
@@ -77,8 +145,8 @@ export const Pricing = () => {
                 </li>
               ))}
             </ul>
-            
-            <button 
+            <button
+              type="button"
               onClick={() => setSelectedPackage({ name: pkg.name, price: pkg.price })}
               className={`w-full py-4 rounded-lg font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 pkg.popular
@@ -91,30 +159,57 @@ export const Pricing = () => {
           </motion.div>
         ))}
       </div>
-      
-      <motion.p 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
-        className="text-center text-gray-500 mt-12 text-sm"
-      >
-        Нужен индивидуальный подход?{' '}
-        <a 
-          href="https://t.me/Dimkar22?text=Привет!%20Хочу%20обсудить%20индивидуальный%20проект" 
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-zelvo-green hover:underline"
-        >
-          Обсудим ваш проект
-        </a>
-      </motion.p>
+      <div className="mb-24">
+        <div className="flex items-center gap-3 mb-8">
+          <Sparkles className="text-zelvo-green w-5 h-5" />
+          <h2 className="text-2xl md:text-4xl font-black tracking-tight">
+            ОТДЕЛЬНЫЕ <span className="text-zelvo-green">УСЛУГИ</span>
+          </h2>
+        </div>
 
-      <OrderModal 
-        isOpen={!!selectedPackage} 
-        onClose={() => setSelectedPackage(null)} 
-        packageName={selectedPackage?.name || ''} 
-        price={selectedPackage?.price || ''} 
-      />
-    </section>
-  );
-};
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {singleServices.map((service) => {
+            const Icon = service.icon;
+            return (
+              <div
+                key={service.name}
+                className="p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-zelvo-green/40 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-11 h-11 rounded-xl bg-zelvo-green/10 text-zelvo-green flex items-center justify-center mb-5">
+                    <Icon size={22} />
+                  </div>
+                  <h3 className="text-lg font-bold text-white mb-2">{service.name}</h3>
+                  <p className="text-2xl font-black text-zelvo-green mb-3">{service.price}</p>
+                  <p className="text-sm text-gray-400 leading-relaxed mb-6">{service.desc}</p>
+                </div>
+
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                  <span className="text-xs text-gray-500">Срок: {service.time}</span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPackage({ name: service.name, price: service.price })}
+                    className="text-sm font-bold text-zelvo-green hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    Заказать <ArrowRight size={15} />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="p-6 md:p-10 rounded-3xl bg-zelvo-gray/60 border border-white/10 backdrop-blur-md">
+        <div className="max-w-3xl mb-8">
+          <span className="text-zelvo-green text-xs font-bold uppercase tracking-widest block mb-2">
+            Быстрый старт
+          </span>
+          <h2 className="text-2xl md:text-4xl font-black mb-3">
+            МИНИ-БРИФ ДЛЯ <span className="text-zelvo-green">ЗАКАЗЧИКА</span>
+          </h2>
+          <p className="text-gray-400 text-sm md:text-base">
+            Отметьте параметры задачи — я сформирую готовое текстовое сообщение для Telegram.
+          </p>
+        </div>
+
