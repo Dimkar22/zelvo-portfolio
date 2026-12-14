@@ -84,7 +84,7 @@ export const Pricing = () => {
   const [briefDeadline, setBriefDeadline] = useState(deadlineOptions[1]);
   const [briefNote, setBriefNote] = useState('');
 
-  const handleSendBrief = () => {
+    const handleSendBrief = () => {
     const lines = [
       'Привет, Дмитрий! Хочу обсудить задачу по дизайну:',
       `• Услуга: ${briefTask}`,
@@ -93,8 +93,8 @@ export const Pricing = () => {
       briefNote.trim() ? `• Детали: ${briefNote.trim()}` : '',
     ].filter(Boolean);
 
-    const url = `https://t.me{encodeURIComponent(lines.join('\n'))}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const tgLink = 'https://' + 't.me/Dimkar22?text=' + encodeURIComponent(lines.join('\n'));
+    window.open(tgLink, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -272,7 +272,7 @@ export const Pricing = () => {
           />
         </div>
 
-        <button
+               <button
           type="button"
           onClick={handleSendBrief}
           className="w-full sm:w-auto px-8 py-4 rounded-xl bg-zelvo-green text-zelvo-dark font-bold inline-flex items-center justify-center gap-2.5 hover:shadow-[0_0_30px_rgba(57,255,139,0.4)] transition-all cursor-pointer"
