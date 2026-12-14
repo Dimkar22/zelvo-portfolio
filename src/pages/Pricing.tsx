@@ -212,4 +212,81 @@ export const Pricing = () => {
             Отметьте параметры задачи — я сформирую готовое текстовое сообщение для Telegram.
           </p>
         </div>
+        <div className="grid md:grid-cols-3 gap-6 mb-6">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+              1. Что нужно сделать?
+            </label>
+            <select
+              value={briefTask}
+              onChange={(e) => setBriefTask(e.target.value)}
+              className="w-full px-4 py-3.5 rounded-xl bg-zelvo-dark border border-white/15 text-white text-sm focus:outline-none focus:border-zelvo-green"
+            >
+              {taskOptions.map((opt) => (
+                <option key={opt} value={opt}>{opt}</option>
+              ))}
+            </select>
+          </div>
 
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+              2. Что уже есть?
+            </label>
+            <select
+              value={briefAssets}
+              onChange={(e) => setBriefAssets(e.target.value)}
+              className="w-full px-4 py-3.5 rounded-xl bg-zelvo-dark border border-white/15 text-white text-sm focus:outline-none focus:border-zelvo-green"
+            >
+              {assetOptions.map((opt) => (
+                <option key={opt} value={opt}>{opt}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+              3. Желаемые сроки
+            </label>
+            <select
+              value={briefDeadline}
+              onChange={(e) => setBriefDeadline(e.target.value)}
+              className="w-full px-4 py-3.5 rounded-xl bg-zelvo-dark border border-white/15 text-white text-sm focus:outline-none focus:border-zelvo-green"
+            >
+              {deadlineOptions.map((opt) => (
+                <option key={opt} value={opt}>{opt}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="mb-8">
+          <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+            4. Коротко о проекте или пожелания (необязательно)
+          </label>
+          <input
+            type="text"
+            value={briefNote}
+            onChange={(e) => setBriefNote(e.target.value)}
+            placeholder="Например: нужна обложка и 3 шаблона постов для канала..."
+            className="w-full px-4 py-3.5 rounded-xl bg-zelvo-dark border border-white/15 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-zelvo-green"
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={handleSendBrief}
+          className="w-full sm:w-auto px-8 py-4 rounded-xl bg-zelvo-green text-zelvo-dark font-bold inline-flex items-center justify-center gap-2.5 hover:shadow-[0_0_30px_rgba(57,255,139,0.4)] transition-all cursor-pointer"
+        >
+          Отправить бриф в Telegram <Send size={18} />
+        </button>
+      </div>
+
+      <OrderModal
+        isOpen={!!selectedPackage}
+        onClose={() => setSelectedPackage(null)}
+        packageName={selectedPackage?.name || ''}
+        price={selectedPackage?.price || ''}
+      />
+    </section>
+  );
+};
