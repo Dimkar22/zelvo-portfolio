@@ -2,10 +2,9 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { useEffect } from 'react';
 import { ZLogo } from '../components/ZLogo';
-import { Link } from 'react-router-dom'; // ✅ Импорт для переходов
+import { Link } from 'react-router-dom'; 
 
 export const Home = () => {
-  // ✅ ВОССТАНОВЛЕННЫЕ ПЕРЕМЕННЫЕ (Именно их не хватало!)
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -108,7 +107,6 @@ export const Home = () => {
         </motion.div>
       </motion.div>
       
-      {/* Декоративный круг УБРАН по твоему запросу */}
     </section>
   );
 };
