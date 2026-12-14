@@ -20,7 +20,11 @@ export const OrderModal = ({ isOpen, onClose, packageName, price }: OrderModalPr
 
   const fullMessage = messageLines.join('\n');
   const tgLink = 'https://' + 't.me/Dimkar22?text=' + encodeURIComponent(fullMessage);
-  const mailLink = `mailto:zelvo.design@https://gmail.com{encodeURIComponent(`Заказ: ${packageName}`)}&body=${encodeURIComponent(fullMessage)}`;
+    const email = ['zelvo.design', 'gmail.com'].join('@');
+  const subject = encodeURIComponent('Заказ: ' + packageName);
+  const body = encodeURIComponent(fullMessage);
+  const mailLink = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
+
 
   const handleCopy = async () => {
     try {
