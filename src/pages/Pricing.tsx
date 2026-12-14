@@ -1,3 +1,4 @@
+tsx
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, ArrowRight } from 'lucide-react';
@@ -17,9 +18,9 @@ const packages = [
     popular: true,
   },
   {
-    name: 'VELTO STYLE',
+    name: 'ZELVO PRO',
     price: 'Договорная',
-    features: ['Полный ребрендинг приложения', 'UI Kit для разработки', 'Моушн-элементы интерфейса', 'Личное сопровождение', 'Особые условия для стартапов'],
+    features: ['Комплексный брендинг и айдентика', 'Дизайн сайта или UI Kit приложения', 'Гайдлайн по использованию стиля', 'Личное сопровождение', 'Индивидуальные сроки'],
     popular: false,
   },
 ];
@@ -118,3 +119,4 @@ export const Pricing = () => {
     </section>
   );
 };
+Используйте код с осторожностью.
