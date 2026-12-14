@@ -1,7 +1,8 @@
+tsx
 // src/pages/About.tsx
 import { motion } from 'framer-motion';
 import { ZLogo } from '../components/ZLogo';
-import { MessageSquare, GraduationCap, Ear } from 'lucide-react'; // Добавь эти иконки в lucide-react
+import { Layers, GraduationCap, Ear } from 'lucide-react';
 
 export const About = () => {
   return (
@@ -33,12 +34,13 @@ export const About = () => {
           
           <div className="p-6 rounded-xl bg-zelvo-gray/50 border border-white/5">
             <div className="flex items-center gap-3 mb-3">
-              <MessageSquare className="text-zelvo-green w-5 h-5" />
-              <h3 className="font-bold text-lg">Мой проект: Velto</h3>
+              <Layers className="text-zelvo-green w-5 h-5" />
+              <h3 className="font-bold text-lg">Фокус: Айдентика и UI/UX</h3>
             </div>
             <p className="text-sm text-gray-400">
-              Разрабатываю собственный мессенджер Velto. От идеи до UI/UX и брендинга — всё делаю сам. 
-              Это моя главная практика и источник вдохновения.
+              Развиваю собственную дизайн-практику под брендом ZELVO. Создаю логотипы, 
+              фирменные стили, постеры и современные интерфейсы, уделяя особое внимание 
+              типографике и чистой композиции.
             </p>
           </div>
         </motion.div>
@@ -71,7 +73,7 @@ export const About = () => {
         </motion.div>
       </div>
 
-      {/* Навыки (оставляем как есть, они универсальны) */}
+      {/* Навыки */}
       <motion.div 
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -89,3 +91,4 @@ export const About = () => {
     </section>
   );
 };
+Используйте код с осторожностью.
