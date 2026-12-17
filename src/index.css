@@ -64,3 +64,73 @@ select {
   -ms-user-select: text;
   user-select: text;
 }
+/* 1. Плавный скролл и защита от горизонтального сдвига на телефонах */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 2. Запрет выделения текста и системной лупы/меню на iPhone и Android */
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+
+/* 3. Разрешаем ввод текста в формах и убираем авто-зум на iPhone (font-size >= 16px) */
+input,
+textarea,
+select {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* 4. Учёт безопасных отступов для iPhone с чёлкой и нижней полосой (Safe Area) */
+nav {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+main {
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+}
+
+/* 5. Тонкий кастомный скроллбар для ПК (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0F0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F2924;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #39FF8B;
+}
