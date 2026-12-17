@@ -10,24 +10,28 @@ export interface Project {
   result: string;
 }
 
-const createCover = (title: string, subtitle: string) =>
-  `data:image/svg+xml;utf8,${encodeURIComponent(
-    `<svg xmlns="http://w3.org" width="1200" height="675" viewBox="0 0 1200 675">
-      <rect width="1200" height="675" fill="#0B0F0D"/>
-      <rect x="40" y="40" width="1120" height="595" rx="24" fill="#121815" stroke="#39FF8B" stroke-opacity="0.3" stroke-width="2"/>
-      <circle cx="1050" cy="140" r="180" fill="#39FF8B" fill-opacity="0.08"/>
-      <text x="90" y="130" fill="#39FF8B" font-family="sans-serif" font-size="22" font-weight="bold" letter-spacing="4">${subtitle.toUpperCase()}</text>
-      <text x="90" y="360" fill="#FFFFFF" font-family="sans-serif" font-size="64" font-weight="900">${title}</text>
-      <text x="90" y="560" fill="#889990" font-family="sans-serif" font-size="24">ZELVO™ DESIGN CASE</text>
-    </svg>`
-  )}`;
+const basePath = import.meta.env.BASE_URL;
+
+const createCover = (title: string, subtitle: string) => {
+  const ns = 'http://' + 'www.w3.org/2000/svg';
+  const svg = [
+    `<svg xmlns="${ns}" width="1200" height="675" viewBox="0 0 1200 675">`,
+    '<rect width="1200" height="675" fill="#0B0F0D"/>',
+    '<rect x="40" y="40" width="1120" height="595" rx="24" fill="#121815" stroke="#39FF8B" stroke-opacity="0.35" stroke-width="2"/>',
+    `<text x="90" y="130" fill="#39FF8B" font-family="sans-serif" font-size="22" font-weight="bold" letter-spacing="4">${subtitle.toUpperCase()}</text>`,
+    `<text x="90" y="360" fill="#FFFFFF" font-family="sans-serif" font-size="60" font-weight="900">${title}</text>`,
+    '<text x="90" y="560" fill="#889990" font-family="sans-serif" font-size="24">ZELVO DESIGN CASE</text>',
+    '</svg>',
+  ].join('');
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+};
 
 export const projects: Project[] = [
   {
     id: 1,
     title: 'ZELVO Brand Identity',
     category: 'branding',
-    image: createCover('ZELVO Identity', 'Brand System & Logo'),
+    image: `${basePath}projects/zelvo-identity.png`,
     description: 'Визуальная система персональной дизайн-практики: знак, сетка, палитра и цифровые носители.',
     task: 'Создать запоминающийся визуальный образ независимого дизайнера, который выделяется в цифровой среде и легко масштабируется от фавикона до презентаций.',
     process: 'Проанализировал визуальные коды современных дизайн-студий, собрал мудборд на основе технологичного минимализма и построил геометрическую сетку знака Z.',
@@ -38,7 +42,7 @@ export const projects: Project[] = [
     id: 2,
     title: 'KINETIC Streetwear',
     category: 'branding',
-    image: createCover('KINETIC Drop 01', 'Posters & Typography'),
+    image: `${basePath}projects/kinetic-posters.png`,
     description: 'Серия типографических постеров и айдентика для локального дропа уличной одежды.',
     task: 'Разработать серию промо-постеров и базовый стиль для запуска капсульной коллекции в социальных сетях и печатном формате.',
     process: 'Изучил уличную графику и брутализм, протестировал 8 вариантов модульных сеток и комбинаций акцидентных заголовков с техническими метаданными.',
@@ -49,7 +53,7 @@ export const projects: Project[] = [
     id: 3,
     title: 'NOVA FinTech App',
     category: 'uiux',
-    image: createCover('NOVA Finance', 'Mobile App UI/UX'),
+    image: `${basePath}projects/nova-fintech.png`,
     description: 'Концепт мобильного приложения для учета личных финансов и контроля подписок.',
     task: 'Спроектировать понятный интерфейс финансового трекера без перегруженных банковских таблиц, чтобы пользователь видел остаток бюджета за 3 секунды.',
     process: 'Спроектировал пользовательский путь от добавления траты до ежемесячной аналитики, собрал вайрфреймы ключевых экранов в Figma.',
