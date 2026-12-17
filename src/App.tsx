@@ -6,6 +6,7 @@ import { Works } from './pages/Works';
 import { About } from './pages/About';
 import { Pricing } from './pages/Pricing';
 import { Contact } from './pages/Contact';
+import { NotFound } from './pages/NotFound';
 
 const AnimatedRoutes = () => {
   const location = useLocation();
@@ -17,6 +18,7 @@ const AnimatedRoutes = () => {
         <Route path="/about" element={<About />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </AnimatePresence>
   );
