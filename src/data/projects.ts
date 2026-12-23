@@ -1,7 +1,7 @@
 export interface Project {
   id: number;
   title: string;
-  category: 'uiux' | 'branding' | 'research';
+  category: 'ui/ux' | 'branding' | 'research';
   image: string;
   description: string;
   task: string;
@@ -38,7 +38,7 @@ export const projects: Project[] = [
   {
     id: 3,
     title: 'NOVA FinTech App',
-    category: 'uiux',
+    category: 'ui/ux',
     image: `${basePath}nova-fintech.jpg`,
     description: 'Концепт мобильного приложения для учета личных финансов и контроля подписок.',
     task: 'Спроектировать понятный интерфейс финансового трекера без перегруженных банковских таблиц, чтобы пользователь видел остаток бюджета за 3 секунды.',
