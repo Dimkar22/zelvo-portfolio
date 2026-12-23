@@ -25,13 +25,12 @@ const createCover = (title: string, subtitle: string) => {
   ].join('');
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
 };
-
 export const projects: Project[] = [
   {
     id: 1,
     title: 'ZELVO Brand Identity',
     category: 'branding',
-    image: `${basePath}projects/zelvo-identity.png`,
+    image: `${basePath}zelvo-identity.jpg`,
     description: 'Визуальная система персональной дизайн-практики: знак, сетка, палитра и цифровые носители.',
     task: 'Создать запоминающийся визуальный образ независимого дизайнера, который выделяется в цифровой среде и легко масштабируется от фавикона до презентаций.',
     process: 'Проанализировал визуальные коды современных дизайн-студий, собрал мудборд на основе технологичного минимализма и построил геометрическую сетку знака Z.',
@@ -42,7 +41,7 @@ export const projects: Project[] = [
     id: 2,
     title: 'KINETIC Streetwear',
     category: 'branding',
-    image: `${basePath}projects/kinetic-posters.png`,
+    image: `${basePath}kinetic-posters.jpg`,
     description: 'Серия типографических постеров и айдентика для локального дропа уличной одежды.',
     task: 'Разработать серию промо-постеров и базовый стиль для запуска капсульной коллекции в социальных сетях и печатном формате.',
     process: 'Изучил уличную графику и брутализм, протестировал 8 вариантов модульных сеток и комбинаций акцидентных заголовков с техническими метаданными.',
@@ -53,7 +52,7 @@ export const projects: Project[] = [
     id: 3,
     title: 'NOVA FinTech App',
     category: 'uiux',
-    image: `${basePath}projects/nova-fintech.png`,
+    image: `${basePath}nova-fintech.jpg`,
     description: 'Концепт мобильного приложения для учета личных финансов и контроля подписок.',
     task: 'Спроектировать понятный интерфейс финансового трекера без перегруженных банковских таблиц, чтобы пользователь видел остаток бюджета за 3 секунды.',
     process: 'Спроектировал пользовательский путь от добавления траты до ежемесячной аналитики, собрал вайрфреймы ключевых экранов в Figma.',
