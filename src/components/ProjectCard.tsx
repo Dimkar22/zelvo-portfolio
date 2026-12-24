@@ -15,7 +15,6 @@ export const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
       transition={{ duration: 0.6, ease: "easeOut" }}
       whileHover={{ y: -10, scale: 1.02 }}
       onClick={onClick}
-      // ✅ Добавлен overflow-hidden и relative для корректного позиционирования
       className="group relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer bg-zelvo-gray border border-white/5 hover:border-zelvo-green/50 transition-colors"
     >
       {/* Контейнер для картинки */}
@@ -23,12 +22,11 @@ export const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
         <img 
           src={project.image} 
           alt={project.title} 
-          // ✅ object-cover заполняет весь блок, сохраняя пропорции
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
         />
       </div>
 
-      {/* ✅ Градиент стал мягче (opacity-40 вместо 60), чтобы было видно фото */}
+      {/* Градиент */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-40 group-hover:opacity-80 transition-opacity duration-300" />
 
       {/* Текст поверх картинки */}
