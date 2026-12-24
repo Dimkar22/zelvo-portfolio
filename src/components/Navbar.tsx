@@ -20,11 +20,21 @@ export const Navbar = () => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  // Блокируем скролл фона при открытом меню на телефоне
+  // Блокируем скролл фона и добавляем закрытие по Escape при открытом меню
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : '';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+
+    if (isOpen) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen]);
 
