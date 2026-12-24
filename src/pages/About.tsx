@@ -14,8 +14,7 @@ const skills = [
 
 const profiles = [
   { name: 'Telegram-канал', url: 'https://t.me' },
-  { name: 'WhatsApp', url: 'https://wa.me' },
-  { name: 'MAX', url: 'https://max.ru' },
+  { name: 'WhatsApp', url: 'https://wa.me/79779673470' },
 ];
 
 export const About = () => {
@@ -81,7 +80,7 @@ export const About = () => {
             <div>
               <h4 className="font-bold text-white">Формат работы</h4>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Слабослышащий. Предпочитаю текстовую коммуникацию (Telegram, WhatsApp, MAX, Email). 
+                Слабослышащий. Предпочитаю текстовую коммуникацию (Telegram, WhatsApp, Email). 
                 Всегда на связи, внимательно фиксирую ТЗ и этапность правок.
               </p>
             </div>
