@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ProjectCard } from '../components/ProjectCard';
 import { projects, type Project } from '../data/projects';
@@ -8,12 +8,26 @@ const categories = [
   { id: 'all', label: 'Все работы' },
   { id: 'branding', label: 'Брендинг' },
   { id: 'ui/ux', label: 'UI/UX Дизайн' },
-  { id: 'research', label: 'Исследования' },
 ] as const;
 
 export const Works = () => {
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedProject]);
 
   const filteredProjects =
     activeFilter === 'all'
@@ -32,10 +46,12 @@ export const Works = () => {
       </motion.h1>
 
       {/* Фильтры */}
-      <div className="flex flex-wrap gap-3 mb-12">
+      <div className="flex flex-wrap gap-3 mb-12" role="group" aria-label="Фильтр проектов">
         {categories.map((cat) => (
           <button
             key={cat.id}
+            type="button"
+            aria-pressed={activeFilter === cat.id}
             onClick={() => setActiveFilter(cat.id)}
             className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all cursor-pointer ${
               activeFilter === cat.id
@@ -75,6 +91,9 @@ export const Works = () => {
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="modal-project-title"
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
@@ -82,6 +101,7 @@ export const Works = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <button
+                type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Закрыть кейс"
                 className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-zelvo-green hover:text-zelvo-dark transition-colors cursor-pointer"
@@ -100,10 +120,18 @@ export const Works = () => {
 
               {/* Детальный разбор кейса */}
               <div className="p-6 md:p-8">
-                <span className="text-zelvo-green text-xs uppercase tracking-widest mb-2 block font-bold">
-                  {selectedProject.category}
-                </span>
-                <h2 className="text-2xl md:text-4xl font-black mb-3">
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="text-zelvo-green text-xs uppercase tracking-widest font-bold">
+                    {selectedProject.category}
+                  </span>
+                  {selectedProject.tag && (
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-gray-300 border border-white/10">
+                      {selectedProject.tag}
+                    </span>
+                  )}
+                </div>
+
+                <h2 id="modal-project-title" className="text-2xl md:text-4xl font-black mb-3">
                   {selectedProject.title}
                 </h2>
                 <p className="text-gray-300 leading-relaxed text-base md:text-lg mb-8">
