@@ -1,6 +1,23 @@
 import { motion } from 'framer-motion';
 import { ZLogo } from '../components/ZLogo';
-import { Layers, GraduationCap, Ear } from 'lucide-react';
+import { Layers, GraduationCap, Ear, ArrowUpRight } from 'lucide-react';
+
+const skills = [
+  'Figma',
+  'Pixso',
+  'Android Studio',
+  'Бренд-айдентика',
+  'Типографика',
+  'UI/UX Дизайн',
+  'Инфографика',
+];
+
+const profiles = [
+  { name: 'Behance', url: 'https://behance.net' },
+  { name: 'Dribbble', url: 'https://dribbble.com' },
+  { name: 'GitHub', url: 'https://github.com' },
+  { name: 'Telegram', url: 'https://t.me' },
+];
 
 export const About = () => {
   return (
@@ -78,18 +95,44 @@ export const About = () => {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
+        className="mb-16"
       >
         <h2 className="text-xl font-bold uppercase tracking-widest text-zelvo-green mb-8">
           Инструменты и направления
         </h2>
         <div className="flex flex-wrap gap-3">
-          {['Figma', 'Pixco', 'Android Studio', 'Бренд-айдентика', 'Типографика', 'UI/UX Дизайн'].map((skill) => (
+          {skills.map((skill) => (
             <span
               key={skill}
               className="px-4 py-2 rounded-full border border-white/10 text-sm hover:border-zelvo-green/50 hover:text-zelvo-green transition-colors"
             >
               {skill}
             </span>
+          ))}
+        </div>
+      </motion.div>
+
+      {/* Внешние площадки */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+      >
+        <h2 className="text-xl font-bold uppercase tracking-widest text-zelvo-green mb-8">
+          Площадки и профили
+        </h2>
+        <div className="flex flex-wrap gap-3">
+          {profiles.map((profile) => (
+            <a
+              key={profile.name}
+              href={profile.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 hover:border-zelvo-green/50 hover:text-zelvo-green transition-all"
+            >
+              <span>{profile.name}</span>
+              <ArrowUpRight size={16} />
+            </a>
           ))}
         </div>
       </motion.div>
