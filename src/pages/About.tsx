@@ -13,8 +13,8 @@ const skills = [
 ];
 
 const profiles = [
-  { name: 'Telegram-канал', url: 'https://t.me' },
-  { name: 'WhatsApp', url: 'https://wa.me' },
+  { name: 'Telegram-канал', url: 'https://t.me/zelvo22' },
+  { name: 'WhatsApp', url: 'https://wa.me/79779673470' },
 ];
 
 export const About = () => {
