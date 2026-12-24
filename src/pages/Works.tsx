@@ -7,7 +7,7 @@ import { X } from 'lucide-react';
 const categories = [
   { id: 'all', label: 'Все работы' },
   { id: 'branding', label: 'Брендинг' },
-  { id: 'uiux', label: 'UI/UX Дизайн' },
+  { id: 'ui/ux', label: 'UI/UX Дизайн' },
   { id: 'research', label: 'Исследования' },
 ] as const;
 
@@ -90,11 +90,11 @@ export const Works = () => {
               </button>
 
               {/* Обложка кейса */}
-              <div className="w-full aspect-video bg-black/50 relative border-b border-white/10">
+              <div className="w-full bg-black/50 relative border-b border-white/10 flex items-center justify-center p-4 md:p-6">
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
-                  className="w-full h-full object-cover"
+                  className="w-full max-h-[75vh] object-contain rounded-lg"
                 />
               </div>
 
