@@ -13,10 +13,9 @@ const skills = [
 ];
 
 const profiles = [
-  { name: 'Behance', url: 'https://behance.net' },
-  { name: 'Dribbble', url: 'https://dribbble.com' },
-  { name: 'GitHub', url: 'https://github.com' },
-  { name: 'Telegram', url: 'https://t.me' },
+  { name: 'Telegram-канал', url: 'https://t.me' },
+  { name: 'WhatsApp', url: 'https://wa.me' },
+  { name: 'MAX', url: 'https://max.ru' },
 ];
 
 export const About = () => {
@@ -82,7 +81,7 @@ export const About = () => {
             <div>
               <h4 className="font-bold text-white">Формат работы</h4>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Слабослышащий. Предпочитаю текстовую коммуникацию (Telegram, Email). 
+                Слабослышащий. Предпочитаю текстовую коммуникацию (Telegram, WhatsApp, MAX, Email). 
                 Всегда на связи, внимательно фиксирую ТЗ и этапность правок.
               </p>
             </div>
@@ -112,14 +111,14 @@ export const About = () => {
         </div>
       </motion.div>
 
-      {/* Внешние площадки */}
+      {/* Канал и связь */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
       >
         <h2 className="text-xl font-bold uppercase tracking-widest text-zelvo-green mb-8">
-          Площадки и профили
+          Канал и быстрая связь
         </h2>
         <div className="flex flex-wrap gap-3">
           {profiles.map((profile) => (
