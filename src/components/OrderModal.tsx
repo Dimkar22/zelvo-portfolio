@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle, MessageCircle, Mail, Copy, Check } from 'lucide-react';
+import { X, CheckCircle, MessageCircle, MessageSquare, Mail, Copy, Check } from 'lucide-react';
+import { contacts } from '../data/contacts';
 
 interface OrderModalProps {
   isOpen: boolean;
@@ -19,12 +20,10 @@ export const OrderModal = ({ isOpen, onClose, packageName, price }: OrderModalPr
   ].filter(Boolean);
 
   const fullMessage = messageLines.join('\n');
-  const tgLink = 'https://' + 't.me/Dimkar22?text=' + encodeURIComponent(fullMessage);
-    const email = ['zelvo.design', 'gmail.com'].join('@');
-  const subject = encodeURIComponent('Заказ: ' + packageName);
-  const body = encodeURIComponent(fullMessage);
-  const mailLink = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
-
+  const encodedMessage = encodeURIComponent(fullMessage);
+  const tgLink = `${contacts.telegram.url}?text=${encodedMessage}`;
+  const waLink = `${contacts.whatsapp.url}?text=${encodedMessage}`;
+  const mailLink = `${contacts.email.url}?subject=${encodeURIComponent(`Заказ: ${packageName}`)}&body=${encodedMessage}`;
 
   const handleCopy = async () => {
     try {
@@ -73,7 +72,6 @@ export const OrderModal = ({ isOpen, onClose, packageName, price }: OrderModalPr
               <p className="text-xl font-bold text-white">{packageName}</p>
               <p className="text-2xl font-black text-zelvo-green mt-1">{price}</p>
             </div>
-
             <div className="mb-6">
               <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
                 Комментарий к задаче (необязательно)
@@ -87,21 +85,30 @@ export const OrderModal = ({ isOpen, onClose, packageName, price }: OrderModalPr
               />
             </div>
 
+            <a
+              href={tgLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3.5 px-4 mb-3 bg-zelvo-green text-zelvo-dark font-bold rounded-xl flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(57,255,139,0.4)] transition-all text-sm"
+            >
+              <MessageCircle size={18} /> Написать в {contacts.telegram.label}
+            </a>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <a
-                href={tgLink}
+                href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-3.5 px-4 bg-zelvo-green text-zelvo-dark font-bold rounded-xl flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(57,255,139,0.4)] transition-all text-sm"
+                className="py-3 px-4 bg-white/10 text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-white/20 transition-all text-sm border border-white/10"
               >
-                <MessageCircle size={18} /> Написать в Telegram
+                <MessageSquare size={17} className="text-zelvo-green" /> {contacts.whatsapp.label}
               </a>
 
               <a
                 href={mailLink}
-                className="py-3.5 px-4 bg-white/10 text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-white/20 transition-all text-sm border border-white/10"
+                className="py-3 px-4 bg-white/10 text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-white/20 transition-all text-sm border border-white/10"
               >
-                <Mail size={18} /> Отправить на Email
+                <Mail size={17} className="text-zelvo-green" /> {contacts.email.label}
               </a>
             </div>
 
