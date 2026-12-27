@@ -107,7 +107,13 @@ export const Footer = () => {
         {/* Нижняя строка */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
           <p>© {new Date().getFullYear()} ZELVO™. Все права защищены.</p>
-          <p>Предпочитаю текстовое общение в Telegram и по Email</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/privacy" className="hover:text-zelvo-green transition-colors">
+              Политика конфиденциальности
+            </Link>
+            <span>·</span>
+            <span>Текстовое общение: Telegram / Email</span>
+          </div>
         </div>
       </div>
     </footer>
