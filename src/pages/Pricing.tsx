@@ -14,6 +14,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { OrderModal } from '../components/OrderModal';
+import { PricingFaq } from '../components/PricingFaq';
 import { contacts } from '../data/contacts';
 
 const packages = [
@@ -199,7 +200,6 @@ export const Pricing = () => {
           </motion.div>
         ))}
       </div>
-      {/* Единые условия работы: правки, исходники, предоплата */}
       <div className="grid sm:grid-cols-3 gap-4 p-6 rounded-2xl bg-white/[0.03] border border-white/10 mb-24">
         <div className="flex items-start gap-3">
           <ShieldCheck className="w-5 h-5 text-zelvo-green shrink-0 mt-0.5" />
@@ -270,6 +270,8 @@ export const Pricing = () => {
           })}
         </div>
       </div>
+
+      <PricingFaq />
       <div className="p-6 md:p-10 rounded-3xl bg-zelvo-gray/60 border border-white/10 backdrop-blur-md">
         <div className="max-w-3xl mb-8">
           <span className="text-zelvo-green text-xs font-bold uppercase tracking-widest block mb-2">
