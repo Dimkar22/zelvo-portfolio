@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Layers } from 'lucide-react';
 import type { Project } from '../data/projects';
@@ -10,17 +11,27 @@ interface ProjectCardProps {
 export const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
   const slidesCount = project.gallery?.length ?? 1;
 
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onClick();
+    }
+  };
+
   return (
     <motion.div
+      role="button"
+      tabIndex={0}
+      aria-label={`Открыть кейс: ${project.title} (${project.category})`}
+      onKeyDown={handleKeyDown}
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
       whileHover={{ y: -10, scale: 1.02 }}
       onClick={onClick}
-      className="group relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer bg-zelvo-gray border border-white/5 hover:border-zelvo-green/50 transition-colors"
+      className="group relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer bg-zelvo-gray border border-white/5 hover:border-zelvo-green/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zelvo-green focus-visible:ring-offset-2 focus-visible:ring-offset-zelvo-dark transition-colors"
     >
-      {/* Контейнер для картинки */}
       <div className="absolute inset-0 w-full h-full">
         <img
           src={project.image}
@@ -30,12 +41,11 @@ export const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
         />
       </div>
 
-      {/* Верхние бейджи: статус проекта и счётчик кадров */}
       {(project.tag || slidesCount > 1) && (
         <div className="absolute top-3.5 right-3.5 z-10 flex items-center gap-2">
           {slidesCount > 1 && (
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/70 backdrop-blur-md text-gray-200 border border-white/10">
-              <Layers size={12} className="text-zelvo-green" />
+              <Layers size={12} className="text-zelvo-green" aria-hidden="true" />
               {slidesCount}
             </span>
           )}
@@ -47,12 +57,10 @@ export const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
         </div>
       )}
 
-      {/* Градиент */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-50 group-hover:opacity-85 transition-opacity duration-300" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-50 group-hover:opacity-85 group-focus-visible:opacity-85 transition-opacity duration-300" />
 
-      {/* Текст поверх картинки */}
-      <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-        <span className="text-zelvo-green text-xs uppercase tracking-widest mb-2 block font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
+      <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 group-focus-visible:translate-y-0 transition-transform duration-300">
+        <span className="text-zelvo-green text-xs uppercase tracking-widest mb-2 block font-bold opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 delay-100">
           {project.category}
         </span>
         <h3 className="text-xl font-bold text-white leading-snug">{project.title}</h3>
