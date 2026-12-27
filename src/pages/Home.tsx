@@ -7,11 +7,13 @@ import { ProjectModal } from '../components/ProjectModal';
 import { ProcessSection } from '../components/ProcessSection';
 import { ReviewsSection } from '../components/ReviewsSection';
 import { projects, type Project } from '../data/projects';
+import { useLanguage } from '../context/LanguageContext';
 import { Link } from 'react-router-dom';
 
 const MotionLink = motion.create(Link);
 
 export const Home = () => {
+  const { t } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const featuredProjects = projects.slice(0, 3);
 
@@ -71,19 +73,19 @@ export const Home = () => {
             <div className="flex items-center gap-3 mb-5">
               <Sparkles className="text-zelvo-green w-4 h-4 shrink-0" />
               <span className="text-zelvo-green font-medium tracking-widest text-xs uppercase">
-                Independent Design Practice
+                {t.home.badge}
               </span>
             </div>
 
             <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[1.02] tracking-tight mb-6 max-w-5xl">
-              Дизайн, который помогает брендам{' '}
+              {t.home.titleStart}{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-zelvo-green via-emerald-400 to-teal-300">
-                выделяться.
+                {t.home.titleAccent}
               </span>
             </h1>
 
             <p className="text-lg md:text-2xl text-gray-400 max-w-2xl font-light leading-relaxed mb-8">
-              Создаю визуальные решения для бизнеса, брендов и цифровых продуктов.
+              {t.home.subtitle}
             </p>
 
             <div className="flex flex-wrap gap-2.5 mb-12">
@@ -103,18 +105,18 @@ export const Home = () => {
             <div className="p-6 md:p-8 rounded-2xl bg-white/[0.03] border border-white/10 max-w-3xl mb-10 backdrop-blur-md">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h2 className="text-xl md:text-2xl font-bold text-white">
-                  Дмитрий — основатель ZELVO™
+                  {t.home.authorTitle}
                 </h2>
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zelvo-green/10 border border-zelvo-green/30 text-zelvo-green text-xs font-semibold">
                   <span className="w-2 h-2 rounded-full bg-zelvo-green animate-pulse" />
-                  Открыт к заказам
+                  {t.nav.status}
                 </span>
               </div>
               <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-3">
-                Графический и UI/UX-дизайнер с профильной академической базой. Проектирую айдентику, дизайн-системы и цифровые интерфейсы с опорой на модульные сетки, типографику и задачи бизнеса.
+                {t.home.authorBio}
               </p>
               <p className="text-gray-400 text-sm">
-                Работаю в текстовом формате по электронной почте и в Telegram — фиксируем ТЗ, этапы и правки письменно без потери деталей.
+                {t.home.authorNote}
               </p>
             </div>
 
@@ -126,7 +128,7 @@ export const Home = () => {
                 className="group relative inline-flex items-center gap-2 px-8 py-4 bg-zelvo-green text-zelvo-dark font-bold rounded-xl overflow-hidden shadow-[0_0_20px_rgba(57,255,139,0.3)] hover:shadow-[0_0_40px_rgba(57,255,139,0.6)] transition-all"
               >
                 <span className="relative z-10 flex items-center gap-2">
-                  Смотреть работы <ArrowRight size={20} />
+                  {t.home.ctaWorks} <ArrowRight size={20} />
                 </span>
                 <div className="absolute inset-0 bg-white/30 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
               </MotionLink>
@@ -137,7 +139,7 @@ export const Home = () => {
                 whileTap={{ scale: 0.97 }}
                 className="inline-flex items-center justify-center px-8 py-4 border border-white/20 rounded-xl font-medium backdrop-blur-md hover:border-zelvo-green/50 transition-all"
               >
-                Услуги и прайс
+                {t.home.ctaPricing}
               </MotionLink>
             </div>
           </motion.div>
@@ -148,10 +150,10 @@ export const Home = () => {
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
             <span className="text-zelvo-green text-xs font-bold uppercase tracking-widest block mb-2">
-              Selected Works
+              {t.home.selectedLabel}
             </span>
             <h2 className="text-3xl md:text-5xl font-black tracking-tight">
-              Избранные <span className="text-zelvo-green">проекты</span>
+              {t.home.selectedTitle} <span className="text-zelvo-green">{t.home.selectedAccent}</span>
             </h2>
           </div>
 
@@ -159,7 +161,7 @@ export const Home = () => {
             to="/works"
             className="inline-flex items-center gap-2 text-sm font-semibold text-gray-300 hover:text-zelvo-green transition-colors"
           >
-            Все кейсы ({projects.length}) <ArrowRight size={16} />
+            {t.home.allCases} ({projects.length}) <ArrowRight size={16} />
           </Link>
         </div>
 
