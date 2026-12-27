@@ -8,6 +8,7 @@ const categories = [
   { id: 'all', label: 'Все работы' },
   { id: 'branding', label: 'Брендинг' },
   { id: 'ui/ux', label: 'UI/UX Дизайн' },
+  { id: 'infographics', label: 'Инфографика' },
 ] as const;
 
 export const Works = () => {
@@ -33,10 +34,8 @@ export const Works = () => {
     activeFilter === 'all'
       ? projects
       : projects.filter((p) => p.category === activeFilter);
-
   return (
     <section className="min-h-screen px-6 py-32 max-w-7xl mx-auto">
-      {/* Заголовок */}
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -45,7 +44,6 @@ export const Works = () => {
         ИЗБРАННЫЕ <span className="text-zelvo-green">РАБОТЫ</span>
       </motion.h1>
 
-      {/* Фильтры */}
       <div className="flex flex-wrap gap-3 mb-12" role="group" aria-label="Фильтр проектов">
         {categories.map((cat) => (
           <button
@@ -64,7 +62,6 @@ export const Works = () => {
         ))}
       </div>
 
-      {/* Сетка проектов */}
       <motion.div
         layout
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
@@ -79,15 +76,13 @@ export const Works = () => {
           ))}
         </AnimatePresence>
       </motion.div>
-
-      {/* Модальное окно полноценного кейса */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 bg-black/90 backdrop-blur-md overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 bg-black/90 backdrop-blur-md"
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
@@ -97,20 +92,19 @@ export const Works = () => {
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
-              className="bg-zelvo-gray border border-white/10 rounded-2xl max-w-4xl w-full overflow-hidden relative shadow-2xl my-auto max-h-[90vh] overflow-y-auto"
+              className="bg-zelvo-gray border border-white/10 rounded-2xl max-w-4xl w-full relative shadow-2xl max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Закрыть кейс"
-                className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-zelvo-green hover:text-zelvo-dark transition-colors cursor-pointer"
+                className="sticky top-4 float-right mr-4 mt-4 z-10 p-2 rounded-full bg-black/70 text-white hover:bg-zelvo-green hover:text-zelvo-dark transition-colors cursor-pointer"
               >
                 <X size={22} />
               </button>
 
-              {/* Обложка кейса */}
-              <div className="w-full bg-black/50 relative border-b border-white/10 flex items-center justify-center p-4 md:p-6">
+              <div className="w-full bg-black/50 relative border-b border-white/10 flex items-center justify-center p-4 md:p-6 clear-both">
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
@@ -118,7 +112,6 @@ export const Works = () => {
                 />
               </div>
 
-              {/* Детальный разбор кейса */}
               <div className="p-6 md:p-8">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <span className="text-zelvo-green text-xs uppercase tracking-widest font-bold">
