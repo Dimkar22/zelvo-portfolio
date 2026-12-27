@@ -54,6 +54,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
           className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 bg-black/90 backdrop-blur-md"
           onClick={onClose}
         >
+
           <motion.div
             role="dialog"
             aria-modal="true"
@@ -109,6 +110,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                   </>
                 )}
               </div>
+
               {slides.length > 1 && (
                 <div className="flex gap-2.5 mt-4 overflow-x-auto pb-1 justify-center">
                   {slides.map((src, idx) => (
@@ -145,9 +147,39 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
               <h2 id="modal-project-title" className="text-2xl md:text-4xl font-black mb-3">
                 {project.title}
               </h2>
-              <p className="text-gray-300 leading-relaxed text-base md:text-lg mb-8">
+              <p className="text-gray-300 leading-relaxed text-base md:text-lg mb-6">
                 {project.description}
               </p>
+
+              <div className="grid sm:grid-cols-3 gap-3 p-4 rounded-xl bg-black/40 border border-white/10 mb-8">
+                <div>
+                  <span className="block text-[11px] uppercase tracking-wider text-gray-500 mb-1">
+                    Роль в проекте
+                  </span>
+                  <span className="text-sm font-medium text-white">{project.role}</span>
+                </div>
+                <div>
+                  <span className="block text-[11px] uppercase tracking-wider text-gray-500 mb-1">
+                    Срок реализации
+                  </span>
+                  <span className="text-sm font-medium text-zelvo-green">{project.duration}</span>
+                </div>
+                <div>
+                  <span className="block text-[11px] uppercase tracking-wider text-gray-500 mb-1">
+                    Инструменты
+                  </span>
+                  <div className="flex flex-wrap gap-1.5 mt-0.5">
+                    {project.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="px-2 py-0.5 rounded-md text-xs bg-white/5 border border-white/10 text-gray-200"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
@@ -182,3 +214,4 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
     </AnimatePresence>
   );
 };
+
