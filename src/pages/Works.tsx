@@ -3,17 +3,19 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ProjectCard } from '../components/ProjectCard';
 import { ProjectModal } from '../components/ProjectModal';
 import { projects, type Project } from '../data/projects';
-
-const categories = [
-  { id: 'all', label: 'Все работы' },
-  { id: 'branding', label: 'Брендинг' },
-  { id: 'ui/ux', label: 'UI/UX Дизайн' },
-  { id: 'infographic', label: 'Инфографика' },
-] as const;
+import { useLanguage } from '../context/LanguageContext';
 
 export const Works = () => {
+  const { t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const categories = [
+    { id: 'all', label: t.works.all },
+    { id: 'branding', label: t.works.branding },
+    { id: 'ui/ux', label: t.works.uiux },
+    { id: 'infographic', label: t.works.infographic },
+  ] as const;
 
   const filteredProjects =
     activeFilter === 'all'
@@ -27,10 +29,10 @@ export const Works = () => {
         animate={{ opacity: 1, y: 0 }}
         className="text-5xl md:text-7xl font-black mb-12 tracking-tight"
       >
-        ИЗБРАННЫЕ <span className="text-zelvo-green">РАБОТЫ</span>
+        {t.works.titleStart} <span className="text-zelvo-green">{t.works.titleAccent}</span>
       </motion.h1>
 
-      <div className="flex flex-wrap gap-3 mb-12" role="group" aria-label="Фильтр проектов">
+      <div className="flex flex-wrap gap-3 mb-12" role="group" aria-label="Filter projects">
         {categories.map((cat) => (
           <button
             key={cat.id}
