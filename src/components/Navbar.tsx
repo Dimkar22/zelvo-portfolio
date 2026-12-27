@@ -15,12 +15,10 @@ export const Navbar = () => {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
 
-  // Закрываем мобильное меню при смене страницы
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  // Блокируем скролл фона и добавляем закрытие по Escape при открытом меню
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : '';
 
@@ -28,16 +26,21 @@ export const Navbar = () => {
       if (e.key === 'Escape') setIsOpen(false);
     };
 
+    const handleResize = () => {
+      if (window.innerWidth >= 768) setIsOpen(false);
+    };
+
     if (isOpen) {
       window.addEventListener('keydown', handleKeyDown);
+      window.addEventListener('resize', handleResize);
     }
 
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
     };
   }, [isOpen]);
-
   return (
     <motion.nav 
       initial={{ y: -100, opacity: 0 }}
@@ -46,12 +49,10 @@ export const Navbar = () => {
       className="fixed top-0 left-0 right-0 z-50 px-6 py-4 backdrop-blur-xl bg-zelvo-dark/80 border-b border-white/5"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Логотип */}
         <Link to="/" className="text-2xl font-black tracking-tighter group relative z-50">
           ZELVO<span className="text-zelvo-green group-hover:animate-pulse">™</span>
         </Link>
 
-        {/* Десктопное меню (ПК и планшеты) */}
         <div className="hidden md:flex items-center gap-8">
           {links.map((link) => {
             const isActive = location.pathname === link.path;
@@ -76,7 +77,6 @@ export const Navbar = () => {
           })}
         </div>
 
-        {/* Кнопка бургер-меню для смартфонов */}
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
@@ -88,7 +88,6 @@ export const Navbar = () => {
         </button>
       </div>
 
-      {/* Выезжающая панель мобильного меню */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -128,7 +127,6 @@ export const Navbar = () => {
               })}
             </div>
 
-            {/* Нижний блок в мобильном меню */}
             <div className="pt-6 border-t border-white/10 flex items-center justify-between">
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zelvo-green/10 border border-zelvo-green/30 text-zelvo-green text-xs font-medium">
                 <span className="w-2 h-2 rounded-full bg-zelvo-green animate-pulse" />
