@@ -1,21 +1,23 @@
 import { Link } from 'react-router-dom';
 import { Send, MessageSquare, Mail, ArrowUpRight } from 'lucide-react';
 import { contacts } from '../data/contacts';
-
-const navLinks = [
-  { name: 'Главная', path: '/' },
-  { name: 'О себе', path: '/about' },
-  { name: 'Работы', path: '/works' },
-  { name: 'Прайс', path: '/pricing' },
-  { name: 'Контакты', path: '/contact' },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export const Footer = () => {
+  const { t } = useLanguage();
+
+  const navLinks = [
+    { name: t.nav.home, path: '/' },
+    { name: t.nav.about, path: '/about' },
+    { name: t.nav.works, path: '/works' },
+    { name: t.nav.pricing, path: '/pricing' },
+    { name: t.nav.contact, path: '/contact' },
+  ];
+
   return (
     <footer className="relative z-10 border-t border-white/10 bg-zelvo-dark/90 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-6 py-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
-          {/* Бренд и статус */}
           <div>
             <Link
               to="/"
@@ -24,18 +26,17 @@ export const Footer = () => {
               ZELVO<span className="text-zelvo-green">™</span>
             </Link>
             <p className="text-sm text-gray-400 leading-relaxed max-w-xs mb-4">
-              Графический и UI/UX-дизайн: айдентика, дизайн-системы, интерфейсы и инфографика.
+              {t.footer.tagline}
             </p>
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zelvo-green/10 border border-zelvo-green/30 text-zelvo-green text-xs font-medium">
               <span className="w-2 h-2 rounded-full bg-zelvo-green animate-pulse" />
-              Открыт к заказам
+              {t.nav.status}
             </span>
           </div>
 
-          {/* Навигация по сайту */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">
-              Разделы сайта
+              {t.footer.sections}
             </h3>
             <ul className="space-y-2.5">
               {navLinks.map((link) => (
@@ -50,10 +51,9 @@ export const Footer = () => {
               ))}
             </ul>
           </div>
-          {/* Прямые контакты */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">
-              Связаться напрямую
+              {t.footer.direct}
             </h3>
             <ul className="space-y-3 text-sm">
               <li>
@@ -76,7 +76,7 @@ export const Footer = () => {
                   className="inline-flex items-center gap-2 text-gray-300 hover:text-zelvo-green transition-colors"
                 >
                   <Send size={15} className="text-zelvo-green" />
-                  <span>Канал: {contacts.telegramChannel.handle}</span>
+                  <span>Channel: {contacts.telegramChannel.handle}</span>
                   <ArrowUpRight size={14} className="opacity-60" />
                 </a>
               </li>
@@ -104,15 +104,14 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Нижняя строка */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
-          <p>© {new Date().getFullYear()} ZELVO™. Все права защищены.</p>
+          <p>© {new Date().getFullYear()} ZELVO™. {t.footer.rights}</p>
           <div className="flex flex-wrap items-center gap-4">
             <Link to="/privacy" className="hover:text-zelvo-green transition-colors">
-              Политика конфиденциальности
+              {t.footer.privacy}
             </Link>
             <span>·</span>
-            <span>Текстовое общение: Telegram / Email</span>
+            <span>{t.footer.commNote}</span>
           </div>
         </div>
       </div>
