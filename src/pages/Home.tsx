@@ -102,7 +102,7 @@ export const Home = () => {
             <div className="p-6 md:p-8 rounded-2xl bg-white/[0.03] border border-white/10 max-w-3xl mb-10 backdrop-blur-md">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h2 className="text-xl md:text-2xl font-bold text-white">
-                  Дмитрий — основатель ZELVO
+                  Дмитрий — основатель ZELVO™
                 </h2>
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zelvo-green/10 border border-zelvo-green/30 text-zelvo-green text-xs font-semibold">
                   <span className="w-2 h-2 rounded-full bg-zelvo-green animate-pulse" />
@@ -110,10 +110,10 @@ export const Home = () => {
                 </span>
               </div>
               <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-3">
-                Студент направления графического дизайна. Развиваюсь в айдентике и цифровом дизайне, создаю самостоятельные проекты и открыт к сотрудничеству.
+                Графический и UI/UX-дизайнер с профильной академической базой. Проектирую айдентику, дизайн-системы и цифровые интерфейсы с опорой на модульные сетки, типографику и задачи бизнеса.
               </p>
               <p className="text-gray-400 text-sm">
-                Предпочитаю письменное общение по электронной почте и в Telegram — это позволяет точно фиксировать все детали задачи.
+                Работаю в текстовом формате по электронной почте и в Telegram — фиксируем ТЗ, этапы и правки письменно без потери деталей.
               </p>
             </div>
 
