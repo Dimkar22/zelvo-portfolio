@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { contacts } from '../data/contacts';
 
 const links = [
   { name: 'Главная', path: '/' },
@@ -133,12 +134,12 @@ export const Navbar = () => {
                 Открыт к заказам
               </span>
               <a
-                href="https://t.me"
+                href={contacts.telegram.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm text-gray-400 hover:text-zelvo-green transition-colors"
               >
-                @Dimkar22
+                {contacts.telegram.handle}
               </a>
             </div>
           </motion.div>
