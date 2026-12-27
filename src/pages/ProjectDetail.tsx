@@ -4,14 +4,16 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Share2, Check } from 'lucide-react';
 import { projects, type Project } from '../data/projects';
 import { OrderModal } from '../components/OrderModal';
+import { useLanguage } from '../context/LanguageContext';
 
-const categoryPrices: Record<Project['category'], string> = {
-  branding: 'от 8 000 ₽',
-  'ui/ux': 'от 15 000 ₽',
-  infographic: 'от 1 200 ₽',
+const categoryPrices: Record<Project['category'], { ru: string; en: string }> = {
+  branding: { ru: 'от 8 000 ₽', en: 'from 8 000 ₽' },
+  'ui/ux': { ru: 'от 15 000 ₽', en: 'from 15 000 ₽' },
+  infographic: { ru: 'от 1 200 ₽', en: 'from 1 200 ₽' },
 };
 
 export const ProjectDetail = () => {
+  const { lang, t } = useLanguage();
   const { slug } = useParams<{ slug: string }>();
   const project = projects.find((p) => p.slug === slug);
 
@@ -27,6 +29,7 @@ export const ProjectDetail = () => {
     return <Navigate to="/works" replace />;
   }
 
+  const loc = lang === 'en' ? project.en : project;
   const slides =
     project.gallery && project.gallery.length > 0 ? project.gallery : [project.image];
 
@@ -42,7 +45,7 @@ export const ProjectDetail = () => {
           to="/works"
           className="inline-flex items-center gap-2 text-sm font-semibold text-gray-300 hover:text-zelvo-green transition-colors"
         >
-          <ArrowLeft size={16} /> Назад ко всем работам
+          <ArrowLeft size={16} /> {t.works.backToWorks}
         </Link>
 
         <button
@@ -51,7 +54,7 @@ export const ProjectDetail = () => {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-gray-300 hover:border-zelvo-green/50 hover:text-zelvo-green transition-colors cursor-pointer"
         >
           {copiedLink ? <Check size={14} className="text-zelvo-green" /> : <Share2 size={14} />}
-          {copiedLink ? 'Ссылка скопирована!' : 'Поделиться ссылкой на кейс'}
+          {copiedLink ? t.works.linkCopied : t.works.shareLink}
         </button>
       </div>
 
@@ -60,18 +63,18 @@ export const ProjectDetail = () => {
           <span className="text-zelvo-green text-xs uppercase tracking-widest font-bold">
             {project.category}
           </span>
-          {project.tag && (
+          {loc.tag && (
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-gray-300 border border-white/10">
-              {project.tag}
+              {loc.tag}
             </span>
           )}
         </div>
 
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-4">
-          {project.title}
+          {loc.title}
         </h1>
         <p className="text-lg md:text-xl text-gray-300 leading-relaxed mb-8">
-          {project.description}
+          {loc.description}
         </p>
       </motion.div>
 
@@ -79,7 +82,7 @@ export const ProjectDetail = () => {
         <div className="relative flex items-center justify-center">
           <img
             src={slides[activeSlide]}
-            alt={`${project.title} — кадр ${activeSlide + 1}`}
+            alt={`${loc.title} — ${activeSlide + 1}`}
             className="w-full max-h-[70vh] object-contain rounded-xl"
           />
 
@@ -88,7 +91,7 @@ export const ProjectDetail = () => {
               <button
                 type="button"
                 onClick={() => setActiveSlide((p) => (p - 1 + slides.length) % slides.length)}
-                aria-label="Предыдущий кадр"
+                aria-label="Previous slide"
                 className="absolute left-3 p-2.5 rounded-full bg-black/75 text-white border border-white/10 hover:bg-zelvo-green hover:text-zelvo-dark transition-colors cursor-pointer"
               >
                 <ChevronLeft size={22} />
@@ -96,7 +99,7 @@ export const ProjectDetail = () => {
               <button
                 type="button"
                 onClick={() => setActiveSlide((p) => (p + 1) % slides.length)}
-                aria-label="Следующий кадр"
+                aria-label="Next slide"
                 className="absolute right-3 p-2.5 rounded-full bg-black/75 text-white border border-white/10 hover:bg-zelvo-green hover:text-zelvo-dark transition-colors cursor-pointer"
               >
                 <ChevronRight size={22} />
@@ -108,19 +111,19 @@ export const ProjectDetail = () => {
       <div className="grid sm:grid-cols-3 gap-4 p-5 rounded-2xl bg-white/[0.03] border border-white/10 mb-8">
         <div>
           <span className="block text-[11px] uppercase tracking-wider text-gray-500 mb-1">
-            Роль в проекте
+            {t.works.role}
           </span>
-          <span className="text-sm font-medium text-white">{project.role}</span>
+          <span className="text-sm font-medium text-white">{loc.role}</span>
         </div>
         <div>
           <span className="block text-[11px] uppercase tracking-wider text-gray-500 mb-1">
-            Срок реализации
+            {t.works.duration}
           </span>
-          <span className="text-sm font-medium text-zelvo-green">{project.duration}</span>
+          <span className="text-sm font-medium text-zelvo-green">{loc.duration}</span>
         </div>
         <div>
           <span className="block text-[11px] uppercase tracking-wider text-gray-500 mb-1">
-            Инструменты
+            {t.works.tools}
           </span>
           <div className="flex flex-wrap gap-1.5 mt-0.5">
             {project.tools.map((tool) => (
@@ -138,35 +141,35 @@ export const ProjectDetail = () => {
       <div className="grid sm:grid-cols-2 gap-4 mb-10">
         <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
           <h2 className="text-xs font-bold uppercase tracking-wider text-zelvo-green mb-2">
-            01. Задача
+            {t.works.task}
           </h2>
-          <p className="text-sm text-gray-300 leading-relaxed">{project.task}</p>
+          <p className="text-sm text-gray-300 leading-relaxed">{loc.task}</p>
         </div>
         <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
           <h2 className="text-xs font-bold uppercase tracking-wider text-zelvo-green mb-2">
-            02. Процесс
+            {t.works.process}
           </h2>
-          <p className="text-sm text-gray-300 leading-relaxed">{project.process}</p>
+          <p className="text-sm text-gray-300 leading-relaxed">{loc.process}</p>
         </div>
         <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
           <h2 className="text-xs font-bold uppercase tracking-wider text-zelvo-green mb-2">
-            03. Решение
+            {t.works.solution}
           </h2>
-          <p className="text-sm text-gray-300 leading-relaxed">{project.solution}</p>
+          <p className="text-sm text-gray-300 leading-relaxed">{loc.solution}</p>
         </div>
         <div className="p-5 rounded-2xl bg-zelvo-green/5 border border-zelvo-green/20">
           <h2 className="text-xs font-bold uppercase tracking-wider text-zelvo-green mb-2">
-            04. Итог
+            {t.works.result}
           </h2>
-          <p className="text-sm text-gray-200 leading-relaxed">{project.result}</p>
+          <p className="text-sm text-gray-200 leading-relaxed">{loc.result}</p>
         </div>
       </div>
 
       <div className="p-6 rounded-2xl bg-zelvo-green/10 border border-zelvo-green/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <p className="text-lg font-bold text-white">Нужен похожий проект?</p>
+          <p className="text-lg font-bold text-white">{t.works.similarTitle}</p>
           <p className="text-xs text-gray-300">
-            Обсудим задачу и зафиксируем сроки ({categoryPrices[project.category]}).
+            {t.works.similarSub} ({categoryPrices[project.category][lang]}).
           </p>
         </div>
         <button
@@ -174,15 +177,17 @@ export const ProjectDetail = () => {
           onClick={() => setIsOrderOpen(true)}
           className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-zelvo-green text-zelvo-dark font-bold text-sm inline-flex items-center justify-center gap-2 hover:shadow-[0_0_25px_rgba(57,255,139,0.4)] transition-all cursor-pointer"
         >
-          Хочу похожий проект <ArrowRight size={17} />
+          {t.works.similarBtn} <ArrowRight size={17} />
         </button>
       </div>
 
       <OrderModal
         isOpen={isOrderOpen}
         onClose={() => setIsOrderOpen(false)}
-        packageName={`Похожий проект на «${project.title}»`}
-        price={categoryPrices[project.category]}
+        packageName={
+          lang === 'en' ? `Similar project to "${loc.title}"` : `Похожий проект на «${loc.title}»`
+        }
+        price={categoryPrices[project.category][lang]}
       />
     </section>
   );
