@@ -35,9 +35,6 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
     overscroll-behavior-y: none;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -45,21 +42,7 @@
     background-color: var(--color-zelvo-green);
     color: var(--color-zelvo-dark);
   }
-
-  img {
-    -webkit-user-drag: none;
-    -webkit-touch-callout: none;
-    pointer-events: none;
-  }
-
-  input,
-  textarea,
-  select {
-    user-select: text;
-    -webkit-user-select: text;
-  }
 }
-
 @media (max-width: 768px) {
   input,
   textarea,
@@ -92,4 +75,3 @@ main {
 ::-webkit-scrollbar-thumb:hover {
   background: #39FF8B;
 }
-
