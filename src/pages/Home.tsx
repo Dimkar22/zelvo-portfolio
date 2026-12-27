@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { ZLogo } from '../components/ZLogo';
 import { ProjectCard } from '../components/ProjectCard';
 import { ProjectModal } from '../components/ProjectModal';
+import { ProcessSection } from '../components/ProcessSection';
 import { ReviewsSection } from '../components/ReviewsSection';
 import { projects, type Project } from '../data/projects';
 import { Link } from 'react-router-dom';
@@ -131,12 +132,12 @@ export const Home = () => {
               </MotionLink>
 
               <MotionLink
-                to="/contact"
+                to="/pricing"
                 whileHover={{ scale: 1.03, backgroundColor: 'rgba(255,255,255,0.1)' }}
                 whileTap={{ scale: 0.97 }}
                 className="inline-flex items-center justify-center px-8 py-4 border border-white/20 rounded-xl font-medium backdrop-blur-md hover:border-zelvo-green/50 transition-all"
               >
-                Обсудить проект
+                Услуги и прайс
               </MotionLink>
             </div>
           </motion.div>
@@ -172,6 +173,8 @@ export const Home = () => {
           ))}
         </div>
       </section>
+
+      <ProcessSection />
 
       <ReviewsSection />
 
