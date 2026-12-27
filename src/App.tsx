@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Home } from './pages/Home';
 import { Works } from './pages/Works';
@@ -37,14 +37,23 @@ const AnimatedRoutes = () => {
     </AnimatePresence>
   );
 };
+
 export default function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <ScrollToTop />
-      <Navbar />
-      <main className="pt-20 min-h-screen">
-        <AnimatedRoutes />
-      </main>
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-zelvo-green focus:text-zelvo-dark focus:font-bold focus:shadow-lg"
+        >
+          Перейти к основному содержимому
+        </a>
+        <ScrollToTop />
+        <Navbar />
+        <main id="main-content" className="pt-20 min-h-screen">
+          <AnimatedRoutes />
+        </main>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
