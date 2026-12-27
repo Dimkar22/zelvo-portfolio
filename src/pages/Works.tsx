@@ -2,18 +2,28 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ProjectCard } from '../components/ProjectCard';
 import { projects, type Project } from '../data/projects';
-import { X } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const categories = [
   { id: 'all', label: 'Все работы' },
   { id: 'branding', label: 'Брендинг' },
   { id: 'ui/ux', label: 'UI/UX Дизайн' },
-  { id: 'infographics', label: 'Инфографика' },
 ] as const;
 
 export const Works = () => {
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [activeSlide, setActiveSlide] = useState<number>(0);
+
+  const slides = selectedProject
+    ? selectedProject.gallery && selectedProject.gallery.length > 0
+      ? selectedProject.gallery
+      : [selectedProject.image]
+    : [];
+
+  useEffect(() => {
+    setActiveSlide(0);
+  }, [selectedProject]);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -21,6 +31,14 @@ export const Works = () => {
     document.body.style.overflow = 'hidden';
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedProject(null);
+      if (slides.length > 1) {
+        if (e.key === 'ArrowRight') {
+          setActiveSlide((prev) => (prev + 1) % slides.length);
+        }
+        if (e.key === 'ArrowLeft') {
+          setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
+        }
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -28,12 +46,12 @@ export const Works = () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [selectedProject]);
-
+  }, [selectedProject, slides.length]);
   const filteredProjects =
     activeFilter === 'all'
       ? projects
       : projects.filter((p) => p.category === activeFilter);
+
   return (
     <section className="min-h-screen px-6 py-32 max-w-7xl mx-auto">
       <motion.h1
@@ -99,19 +117,76 @@ export const Works = () => {
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Закрыть кейс"
-                className="sticky top-4 float-right mr-4 mt-4 z-10 p-2 rounded-full bg-black/70 text-white hover:bg-zelvo-green hover:text-zelvo-dark transition-colors cursor-pointer"
+                className="sticky top-4 float-right mr-4 mt-4 z-20 p-2 rounded-full bg-black/70 text-white hover:bg-zelvo-green hover:text-zelvo-dark transition-colors cursor-pointer"
               >
                 <X size={22} />
               </button>
 
-              <div className="w-full bg-black/50 relative border-b border-white/10 flex items-center justify-center p-4 md:p-6 clear-both">
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  className="w-full max-h-[75vh] object-contain rounded-lg"
-                />
+              {/* Галерея кадров кейса */}
+              <div className="w-full bg-black/50 relative border-b border-white/10 p-4 md:p-6 clear-both">
+                <div className="relative flex items-center justify-center">
+                  <img
+                    src={slides[activeSlide]}
+                    alt={`${selectedProject.title} — кадр ${activeSlide + 1}`}
+                    className="w-full max-h-[65vh] object-contain rounded-lg transition-opacity duration-200"
+                  />
+
+                  {slides.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length)
+                        }
+                        aria-label="Предыдущий кадр"
+                        className="absolute left-2 md:left-4 p-2.5 rounded-full bg-black/70 text-white border border-white/10 hover:bg-zelvo-green hover:text-zelvo-dark transition-colors cursor-pointer"
+                      >
+                        <ChevronLeft size={22} />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setActiveSlide((prev) => (prev + 1) % slides.length)}
+                        aria-label="Следующий кадр"
+                        className="absolute right-2 md:right-4 p-2.5 rounded-full bg-black/70 text-white border border-white/10 hover:bg-zelvo-green hover:text-zelvo-dark transition-colors cursor-pointer"
+                      >
+                        <ChevronRight size={22} />
+                      </button>
+
+                      <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/75 text-xs font-medium text-gray-200 border border-white/10">
+                        {activeSlide + 1} / {slides.length}
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                {/* Миниатюры кадров */}
+                {slides.length > 1 && (
+                  <div className="flex gap-2.5 mt-4 overflow-x-auto pb-1 justify-center">
+                    {slides.map((src, idx) => (
+                      <button
+                        key={src + idx}
+                        type="button"
+                        onClick={() => setActiveSlide(idx)}
+                        aria-label={`Открыть кадр ${idx + 1}`}
+                        className={`relative h-14 w-24 shrink-0 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                          activeSlide === idx
+                            ? 'border-zelvo-green scale-105 shadow-[0_0_12px_rgba(57,255,139,0.4)]'
+                            : 'border-white/10 opacity-50 hover:opacity-90'
+                        }`}
+                      >
+                        <img
+                          src={src}
+                          alt=""
+                          className="w-full h-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
+              {/* Детальный разбор кейса */}
               <div className="p-6 md:p-8">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <span className="text-zelvo-green text-xs uppercase tracking-widest font-bold">
