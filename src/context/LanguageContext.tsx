@@ -73,7 +73,7 @@ const translations = {
       commNote: 'Text-first communication: Telegram / Email',
     },
   },
-} as const;
+};
 
 type Translations = typeof translations.ru;
 
