@@ -5,10 +5,16 @@ export const contacts = {
     url: 'https://t.me',
     note: 'Предпочитаю текст • Быстрый ответ',
   },
+  telegramChannel: {
+    label: 'Telegram-канал',
+    handle: '@zelvo22',
+    url: 'https://t.me/zelvo22',
+    note: 'Процесс работы, кейсы и новости ZELVO',
+  },
   whatsapp: {
     label: 'WhatsApp',
-    handle: 'Написать в чат',
-    url: 'https://wa.me',
+    handle: '+7 (977) 967-34-70',
+    url: 'https://wa.me/79779673470',
     note: 'Текстовые сообщения и файлы',
   },
   email: {
