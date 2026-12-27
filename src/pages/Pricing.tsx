@@ -11,6 +11,7 @@ import {
   FileText,
   MessageSquare,
   Mail,
+  ShieldCheck,
 } from 'lucide-react';
 import { OrderModal } from '../components/OrderModal';
 import { contacts } from '../data/contacts';
@@ -19,50 +20,73 @@ const packages = [
   {
     name: 'СТАРТ',
     price: 'от 3 000 ₽',
-    features: ['Логотип (2 варианта)', 'Подбор шрифтов и цветов', 'Визитка / Аватарка', 'Исходники (Figma/AI)', 'Срок: 3-5 дней'],
+    subtitle: 'Для быстрого запуска личного бренда или проекта',
+    features: [
+      'Логотип (2 концепции на выбор)',
+      'Подбор фирменных шрифтов и палитры',
+      'Визитка и аватар для соцсетей',
+      'До 2 кругов бесплатных правок',
+      'Исходники: SVG, PDF, PNG + Figma',
+      'Предоплата 50% · Срок: 3–5 дней',
+    ],
     popular: false,
   },
   {
     name: 'ПРОЕКТ',
     price: 'от 8 000 ₽',
-    features: ['Фирменный стиль (5-7 носителей)', 'Оформление соцсетей (VK/TG)', 'Презентация бренда', 'Приоритетная поддержка', 'Срок: 7-10 дней'],
+    subtitle: 'Цельная визуальная упаковка для бизнеса и блогов',
+    features: [
+      'Фирменный стиль (5–7 носителей)',
+      'Оформление соцсетей (VK / Telegram)',
+      'Мини-гайдлайн и презентация бренда',
+      'До 3 кругов бесплатных правок',
+      'Все исходники: Figma, AI, SVG, PNG',
+      'Предоплата 50% · Срок: 7–10 дней',
+    ],
     popular: true,
   },
   {
     name: 'ZELVO PRO',
-    price: 'Договорная',
-    features: ['Комплексный брендинг и айдентика', 'Дизайн сайта или UI Kit приложения', 'Гайдлайн по использованию стиля', 'Личное сопровождение', 'Индивидуальные сроки'],
+    price: 'от 15 000 ₽',
+    subtitle: 'Комплексный брендинг или дизайн цифрового продукта',
+    features: [
+      'Полная айдентика или UI/UX-дизайн сайта / приложения',
+      'UI Kit компонентов и адаптивные макеты',
+      'Подробный гайдлайн по использованию стиля',
+      'До 5 кругов правок и приоритетная связь',
+      'Полный пакет исходников и передача прав',
+      'Поэтапная оплата (40 / 30 / 30%) · Срок: от 10 дней',
+    ],
     popular: false,
   },
 ];
-
 const singleServices = [
   {
     name: 'Оформление соцсетей',
     price: 'от 2 500 ₽',
-    desc: 'Обложка, аватар, шаблоны постов и сторис для Telegram-канала или сообщества VK.',
-    time: '2-3 дня',
+    desc: 'Обложка, аватар, шаблоны постов и сторис для Telegram или VK. 2 круга правок, исходники в Figma.',
+    time: '2–3 дня',
     icon: Layers,
   },
   {
     name: 'Рекламные баннеры',
     price: 'от 1 500 ₽',
-    desc: 'Креативы для таргетированной рекламы, сторис, анонсов и веб-сайтов (до 3 ресайзов).',
-    time: '1-2 дня',
+    desc: 'Креативы для рекламы, сторис и сайтов (до 3 ресайзов). 2 круга правок, исходники PNG / Figma.',
+    time: '1–2 дня',
     icon: ImageIcon,
   },
   {
     name: 'Карточки товаров',
     price: 'от 1 200 ₽',
-    desc: 'Инфографика и слайды для Wildberries и Ozon с акцентом на преимущества товара.',
-    time: '1-3 дня',
+    desc: 'Инфографика и слайды для Wildberries и Ozon с акцентом на выгоды. 2 круга правок и исходники.',
+    time: '1–3 дня',
     icon: ShoppingBag,
   },
   {
     name: 'Полиграфия и печать',
     price: 'от 1 800 ₽',
-    desc: 'Дизайн визиток, флаеров, сертификатов, наклеек и плакатов с подготовкой в типографию.',
-    time: '2-4 дня',
+    desc: 'Визитки, флаеры, сертификаты и плакаты с допечатной подготовкой (CMYK, PDF/X, вылеты).',
+    time: '2–4 дня',
     icon: FileText,
   },
 ];
@@ -96,7 +120,6 @@ export const Pricing = () => {
   const [briefAssets, setBriefAssets] = useState(assetOptions[0]);
   const [briefDeadline, setBriefDeadline] = useState(deadlineOptions[1]);
   const [briefNote, setBriefNote] = useState('');
-
   const buildBriefText = () =>
     [
       'Привет, Дмитрий! Хочу обсудить задачу по дизайну:',
@@ -127,12 +150,12 @@ export const Pricing = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
-        className="text-center text-gray-400 max-w-2xl mx-auto mb-20 text-lg"
+        className="text-center text-gray-400 max-w-2xl mx-auto mb-16 text-lg"
       >
-        Прозрачные условия без скрытых платежей. Выберите комплексный пакет или отдельную задачу.
+        Фиксируем объём, число правок и список исходников до старта. Точная стоимость определяется после короткого брифа.
       </motion.p>
 
-      <div className="grid md:grid-cols-3 gap-8 mb-24">
+      <div className="grid md:grid-cols-3 gap-8 mb-12">
         {packages.map((pkg, i) => (
           <motion.div
             key={pkg.name}
@@ -151,9 +174,10 @@ export const Pricing = () => {
                 Популярный выбор
               </div>
             )}
-            <h3 className="text-2xl font-black tracking-tight mb-2">{pkg.name}</h3>
-            <p className="text-3xl font-bold text-zelvo-green mb-8">{pkg.price}</p>
-            <ul className="space-y-4 mb-8 flex-grow">
+            <h3 className="text-2xl font-black tracking-tight mb-1">{pkg.name}</h3>
+            <p className="text-xs text-gray-400 mb-4">{pkg.subtitle}</p>
+            <p className="text-3xl font-bold text-zelvo-green mb-6">{pkg.price}</p>
+            <ul className="space-y-3.5 mb-8 flex-grow">
               {pkg.features.map((feature, j) => (
                 <li key={j} className="flex items-start gap-3 text-sm text-gray-300">
                   <Check className="w-5 h-5 text-zelvo-green shrink-0 mt-0.5" />
@@ -174,6 +198,36 @@ export const Pricing = () => {
             </button>
           </motion.div>
         ))}
+      </div>
+      {/* Единые условия работы: правки, исходники, предоплата */}
+      <div className="grid sm:grid-cols-3 gap-4 p-6 rounded-2xl bg-white/[0.03] border border-white/10 mb-24">
+        <div className="flex items-start gap-3">
+          <ShieldCheck className="w-5 h-5 text-zelvo-green shrink-0 mt-0.5" />
+          <div>
+            <h3 className="text-sm font-bold text-white mb-1">Понятная оплата</h3>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Старт работы после согласования ТЗ и предоплаты 50%. Остаток — после утверждения финального макета.
+            </p>
+          </div>
+        </div>
+        <div className="flex items-start gap-3">
+          <ShieldCheck className="w-5 h-5 text-zelvo-green shrink-0 mt-0.5" />
+          <div>
+            <h3 className="text-sm font-bold text-white mb-1">Бесплатные правки</h3>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              В каждый пакет заложено от 2 до 5 итераций правок. Дополнительные изменения обсуждаются отдельно.
+            </p>
+          </div>
+        </div>
+        <div className="flex items-start gap-3">
+          <ShieldCheck className="w-5 h-5 text-zelvo-green shrink-0 mt-0.5" />
+          <div>
+            <h3 className="text-sm font-bold text-white mb-1">Чистые исходники</h3>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Передаю структурированные файлы в Figma / AI, векторные логотипы (SVG, PDF) и готовые экспорты.
+            </p>
+          </div>
+        </div>
       </div>
 
       <div className="mb-24">
@@ -216,7 +270,6 @@ export const Pricing = () => {
           })}
         </div>
       </div>
-
       <div className="p-6 md:p-10 rounded-3xl bg-zelvo-gray/60 border border-white/10 backdrop-blur-md">
         <div className="max-w-3xl mb-8">
           <span className="text-zelvo-green text-xs font-bold uppercase tracking-widest block mb-2">
@@ -330,4 +383,3 @@ export const Pricing = () => {
     </section>
   );
 };
-
