@@ -1,48 +1,22 @@
 import { motion } from 'framer-motion';
 import { FileText, Sparkles, SlidersHorizontal, FolderCheck, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
-const steps = [
-  {
-    num: '01',
-    title: 'Бриф и задача',
-    desc: 'Фиксируем цели, аудиторию, референсы, объём носителей и точные сроки в Telegram или по почте.',
-    note: 'Предоплата 50% после ТЗ',
-    icon: FileText,
-  },
-  {
-    num: '02',
-    title: 'Концепты',
-    desc: 'Прорабатываю визуальную идею, сетку, типографику и показываю 1–2 продуманных направления.',
-    note: 'Презентация на макетах',
-    icon: Sparkles,
-  },
-  {
-    num: '03',
-    title: 'Правки и полировка',
-    desc: 'Дорабатываем выбранный вариант по вашим комментариям в рамках заложенных итераций.',
-    note: 'До 2–5 кругов правок',
-    icon: SlidersHorizontal,
-  },
-  {
-    num: '04',
-    title: 'Финал и исходники',
-    desc: 'После финальной оплаты передаю структурированные файлы в Figma / AI, вектор и экспорты.',
-    note: 'SVG, PDF, PNG + Figma',
-    icon: FolderCheck,
-  },
-];
+const stepIcons = [FileText, Sparkles, SlidersHorizontal, FolderCheck];
 
 export const ProcessSection = () => {
+  const { t } = useLanguage();
+
   return (
     <section className="relative z-10 max-w-7xl mx-auto px-6 py-20 border-t border-white/10">
       <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
         <div>
           <span className="text-zelvo-green text-xs font-bold uppercase tracking-widest block mb-2">
-            Workflow
+            {t.process.label}
           </span>
           <h2 className="text-3xl md:text-5xl font-black tracking-tight">
-            Этапы <span className="text-zelvo-green">работы</span>
+            {t.process.titleStart} <span className="text-zelvo-green">{t.process.titleAccent}</span>
           </h2>
         </div>
 
@@ -50,12 +24,13 @@ export const ProcessSection = () => {
           to="/pricing"
           className="inline-flex items-center gap-2 text-sm font-semibold text-gray-300 hover:text-zelvo-green transition-colors"
         >
-          Пакеты и заполнить бриф <ArrowRight size={16} />
+          {t.process.cta} <ArrowRight size={16} />
         </Link>
       </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {steps.map((step, index) => {
-          const Icon = step.icon;
+        {t.process.steps.map((step, index) => {
+          const Icon = stepIcons[index] || FileText;
           return (
             <motion.div
               key={step.num}
@@ -72,11 +47,9 @@ export const ProcessSection = () => {
                   </div>
                   <span className="text-2xl font-black text-white/15">{step.num}</span>
                 </div>
-
                 <h3 className="text-lg font-bold text-white mb-2.5">{step.title}</h3>
                 <p className="text-sm text-gray-400 leading-relaxed mb-6">{step.desc}</p>
               </div>
-
               <div className="pt-3.5 border-t border-white/10">
                 <span className="text-xs font-medium text-zelvo-green">{step.note}</span>
               </div>
