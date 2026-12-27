@@ -22,8 +22,8 @@ export const projects: Project[] = [
     image: `${basePath}zelvo-identity.jpg`,
     gallery: [
       `${basePath}zelvo-identity.jpg`,
-      `${basePath}zelvo-grid.jpg`,
-      `${basePath}zelvo-mockups.jpg`,
+      // `${basePath}zelvo-grid.jpg`,
+      // `${basePath}zelvo-mockups.jpg`,
     ],
     description: 'Визуальная система персональной дизайн-практики: знак, сетка, палитра и цифровые носители.',
     task: 'Создать запоминающийся визуальный образ независимого дизайнера, который выделяется в цифровой среде и легко масштабируется от фавикона до презентаций.',
@@ -39,8 +39,8 @@ export const projects: Project[] = [
     image: `${basePath}kinetic-posters.jpg`,
     gallery: [
       `${basePath}kinetic-posters.jpg`,
-      `${basePath}kinetic-grid.jpg`,
-      `${basePath}kinetic-stories.jpg`,
+      // `${basePath}kinetic-grid.jpg`,
+      // `${basePath}kinetic-stories.jpg`,
     ],
     description: 'Серия типографических постеров и айдентика для локального дропа уличной одежды.',
     task: 'Разработать серию промо-постеров и базовый стиль для запуска капсульной коллекции в социальных сетях и печатном формате.',
@@ -56,8 +56,8 @@ export const projects: Project[] = [
     image: `${basePath}nova-fintech.jpg`,
     gallery: [
       `${basePath}nova-fintech.jpg`,
-      `${basePath}nova-screens.jpg`,
-      `${basePath}nova-uikit.jpg`,
+      // `${basePath}nova-screens.jpg`,
+      // `${basePath}nova-uikit.jpg`,
     ],
     description: 'Концепт мобильного приложения для учета личных финансов и контроля подписок.',
     task: 'Спроектировать понятный интерфейс финансового трекера без перегруженных банковских таблиц, чтобы пользователь видел остаток бюджета за 3 секунды.',
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     image: `${basePath}ozon-infographic.jpg`,
     gallery: [
       `${basePath}ozon-infographic.jpg`,
-      `${basePath}ozon-details.jpg`,
+      // `${basePath}ozon-details.jpg`,
     ],
     description: 'Учебный концепт: образовательная инфографика о работе маркетплейса, этапах оформления заказа и правилах цифровой безопасности.',
     task: 'Наглядно и доступно объяснить новым пользователям принцип работы онлайн-маркетплейса, пошаговый алгоритм покупки и базовые правила защиты данных.',
