@@ -1,5 +1,6 @@
 export interface Project {
   id: number;
+  slug: string;
   title: string;
   category: 'ui/ux' | 'branding' | 'infographic';
   tag?: string;
@@ -20,6 +21,7 @@ const basePath = import.meta.env.BASE_URL;
 export const projects: Project[] = [
   {
     id: 1,
+    slug: 'zelvo-identity',
     title: 'ZELVO Brand Identity',
     category: 'branding',
     role: 'Арт-дирекшн, айдентика, дизайн-система',
@@ -39,6 +41,7 @@ export const projects: Project[] = [
   },
   {
     id: 2,
+    slug: 'kinetic-streetwear',
     title: 'KINETIC Streetwear',
     category: 'branding',
     tag: 'Концепт',
@@ -59,6 +62,7 @@ export const projects: Project[] = [
   },
   {
     id: 3,
+    slug: 'nova-fintech',
     title: 'NOVA FinTech App',
     category: 'ui/ux',
     tag: 'Концепт',
@@ -79,6 +83,7 @@ export const projects: Project[] = [
   },
   {
     id: 4,
+    slug: 'ozon-infographic',
     title: 'OZON — интернет-магазин и цифровые услуги',
     category: 'infographic',
     tag: 'Учебный концепт',
