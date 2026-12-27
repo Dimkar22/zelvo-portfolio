@@ -1,63 +1,111 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Mail } from 'lucide-react';
+import { MessageCircle, Mail, Phone, Check, Copy } from 'lucide-react';
+import { contacts } from '../data/contacts';
 
 export const Contact = () => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigator.clipboard.writeText(contacts.email.handle);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
-    <section className="min-h-screen px-6 py-32 max-w-4xl mx-auto flex flex-col justify-center">
-      <motion.h1 
+    <section className="min-h-screen px-6 py-32 max-w-6xl mx-auto flex flex-col justify-center">
+      <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="text-5xl md:text-7xl font-black mb-8 tracking-tight"
       >
         ДАВАЙТЕ <span className="text-zelvo-green">ОБСУДИМ</span>
       </motion.h1>
-      
-      <motion.p 
+
+      <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
         className="text-xl text-gray-400 mb-16 max-w-2xl"
       >
-        Я слабослышащий, поэтому предпочитаю текстовое общение. 
-        Напишите мне в Telegram или на почту — отвечу в течение 24 часов.
+        Я слабослышащий, поэтому предпочитаю текстовое общение.
+        Напишите мне в Telegram, WhatsApp или на почту — отвечу в течение 24 часов.
       </motion.p>
-
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid md:grid-cols-3 gap-6">
         {/* Telegram */}
-        <motion.a 
-          href="https://t.me/Dimkar22"
+        <motion.a
+          href={contacts.telegram.url}
           target="_blank"
           rel="noopener noreferrer"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.3 }}
-          className="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-zelvo-green/50 transition-all flex items-start gap-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25 }}
+          className="group p-7 rounded-2xl bg-white/5 border border-white/10 hover:border-zelvo-green/50 transition-all flex flex-col justify-between gap-6"
         >
-          <div className="p-4 rounded-xl bg-zelvo-green/10 text-zelvo-green group-hover:bg-zelvo-green group-hover:text-zelvo-dark transition-colors">
-            <MessageCircle size={32} />
+          <div className="p-3.5 w-fit rounded-xl bg-zelvo-green/10 text-zelvo-green group-hover:bg-zelvo-green group-hover:text-zelvo-dark transition-colors">
+            <MessageCircle size={28} />
           </div>
           <div>
-            <h3 className="text-2xl font-bold mb-2 group-hover:text-zelvo-green transition-colors">Telegram</h3>
-            <p className="text-gray-400">@Dimkar22</p>
-            <p className="text-sm text-gray-500 mt-2">Предпочитаю текст • Быстрый ответ</p>
+            <h3 className="text-2xl font-bold mb-1.5 group-hover:text-zelvo-green transition-colors">
+              {contacts.telegram.label}
+            </h3>
+            <p className="text-gray-300 font-medium">{contacts.telegram.handle}</p>
+            <p className="text-sm text-gray-500 mt-2">{contacts.telegram.note}</p>
           </div>
         </motion.a>
-        
-        {/* Email */}
-        <motion.a 
-          href="mailto:zelvo.design@gmail.com"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.4 }}
-          className="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-zelvo-green/50 transition-all flex items-start gap-6"
+
+        {/* WhatsApp */}
+        <motion.a
+          href={contacts.whatsapp.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35 }}
+          className="group p-7 rounded-2xl bg-white/5 border border-white/10 hover:border-zelvo-green/50 transition-all flex flex-col justify-between gap-6"
         >
-          <div className="p-4 rounded-xl bg-zelvo-green/10 text-zelvo-green group-hover:bg-zelvo-green group-hover:text-zelvo-dark transition-colors">
-            <Mail size={32} />
+          <div className="p-3.5 w-fit rounded-xl bg-zelvo-green/10 text-zelvo-green group-hover:bg-zelvo-green group-hover:text-zelvo-dark transition-colors">
+            <Phone size={28} />
           </div>
           <div>
-            <h3 className="text-2xl font-bold mb-2 group-hover:text-zelvo-green transition-colors">Email</h3>
-            <p className="text-gray-400">zelvo.design@gmail.com</p>
-            <p className="text-sm text-gray-500 mt-2">Для ТЗ, документов и брифов</p>
+            <h3 className="text-2xl font-bold mb-1.5 group-hover:text-zelvo-green transition-colors">
+              {contacts.whatsapp.label}
+            </h3>
+            <p className="text-gray-300 font-medium">{contacts.whatsapp.handle}</p>
+            <p className="text-sm text-gray-500 mt-2">{contacts.whatsapp.note}</p>
+          </div>
+        </motion.a>
+
+        {/* Email */}
+        <motion.a
+          href={contacts.email.url}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45 }}
+          className="group p-7 rounded-2xl bg-white/5 border border-white/10 hover:border-zelvo-green/50 transition-all flex flex-col justify-between gap-6"
+        >
+          <div className="flex items-center justify-between">
+            <div className="p-3.5 w-fit rounded-xl bg-zelvo-green/10 text-zelvo-green group-hover:bg-zelvo-green group-hover:text-zelvo-dark transition-colors">
+              <Mail size={28} />
+            </div>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label="Скопировать Email"
+              className="p-2 rounded-lg bg-white/5 text-gray-400 hover:text-zelvo-green hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              {copied ? <Check size={18} className="text-zelvo-green" /> : <Copy size={18} />}
+            </button>
+          </div>
+          <div>
+            <h3 className="text-2xl font-bold mb-1.5 group-hover:text-zelvo-green transition-colors">
+              {contacts.email.label}
+            </h3>
+            <p className="text-gray-300 font-medium break-all">{contacts.email.handle}</p>
+            <p className="text-sm text-gray-500 mt-2">
+              {copied ? 'Адрес скопирован в буфер!' : contacts.email.note}
+            </p>
           </div>
         </motion.a>
       </div>
