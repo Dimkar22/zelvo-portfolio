@@ -42,15 +42,21 @@ export const Navbar = () => {
       window.removeEventListener('resize', handleResize);
     };
   }, [isOpen]);
+
   return (
-    <motion.nav 
+    <motion.nav
+      aria-label="Основная навигация"
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
+      transition={{ duration: 0.8, ease: 'easeOut' }}
       className="fixed top-0 left-0 right-0 z-50 px-6 py-4 backdrop-blur-xl bg-zelvo-dark/80 border-b border-white/5"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link to="/" className="text-2xl font-black tracking-tighter group relative z-50">
+        <Link
+          to="/"
+          aria-label="ZELVO — на главную"
+          className="text-2xl font-black tracking-tighter group relative z-50 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zelvo-green"
+        >
           ZELVO<span className="text-zelvo-green group-hover:animate-pulse">™</span>
         </Link>
 
@@ -58,10 +64,11 @@ export const Navbar = () => {
           {links.map((link) => {
             const isActive = location.pathname === link.path;
             return (
-              <Link 
-                key={link.path} 
+              <Link
+                key={link.path}
                 to={link.path}
-                className={`relative text-sm font-medium tracking-wide transition-colors ${
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative text-sm font-medium tracking-wide rounded-md px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zelvo-green transition-colors ${
                   isActive ? 'text-zelvo-green' : 'text-gray-400 hover:text-white'
                 }`}
               >
@@ -70,20 +77,20 @@ export const Navbar = () => {
                   <motion.div
                     layoutId="nav-underline"
                     className="absolute -bottom-1.5 left-0 right-0 h-0.5 bg-zelvo-green rounded-full shadow-[0_0_10px_#39FF8B]"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                   />
                 )}
               </Link>
             );
           })}
         </div>
-
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? 'Закрыть меню' : 'Открыть меню'}
           aria-expanded={isOpen}
-          className="md:hidden relative z-50 p-2.5 -mr-2 rounded-xl bg-white/5 border border-white/10 text-white hover:border-zelvo-green/50 hover:text-zelvo-green transition-colors cursor-pointer"
+          aria-controls="mobile-navigation"
+          className="md:hidden relative z-50 p-2.5 -mr-2 rounded-xl bg-white/5 border border-white/10 text-white hover:border-zelvo-green/50 hover:text-zelvo-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zelvo-green transition-colors cursor-pointer"
         >
           {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -92,10 +99,11 @@ export const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: '100dvh' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
             className="md:hidden fixed inset-0 top-0 left-0 right-0 bg-zelvo-dark/95 backdrop-blur-2xl z-40 flex flex-col justify-between px-6 pt-28 pb-10 overflow-y-auto"
           >
             <div className="flex flex-col space-y-2">
@@ -110,8 +118,9 @@ export const Navbar = () => {
                   >
                     <Link
                       to={link.path}
+                      aria-current={isActive ? 'page' : undefined}
                       onClick={() => setIsOpen(false)}
-                      className={`flex items-center justify-between py-4 px-4 rounded-2xl text-2xl font-bold tracking-tight transition-all ${
+                      className={`flex items-center justify-between py-4 px-4 rounded-2xl text-2xl font-bold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zelvo-green transition-all ${
                         isActive
                           ? 'bg-zelvo-green/10 text-zelvo-green border border-zelvo-green/30'
                           : 'text-gray-300 hover:bg-white/5 hover:text-white'
@@ -120,6 +129,7 @@ export const Navbar = () => {
                       <span>{link.name}</span>
                       <ArrowUpRight
                         size={20}
+                        aria-hidden="true"
                         className={isActive ? 'text-zelvo-green' : 'text-gray-600'}
                       />
                     </Link>
@@ -137,7 +147,7 @@ export const Navbar = () => {
                 href={contacts.telegram.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-gray-400 hover:text-zelvo-green transition-colors"
+                className="text-sm text-gray-400 hover:text-zelvo-green rounded-md px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zelvo-green transition-colors"
               >
                 {contacts.telegram.handle}
               </a>
