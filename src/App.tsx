@@ -6,6 +6,9 @@ import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 
 const Works = lazy(() => import('./pages/Works').then((m) => ({ default: m.Works })));
+const ProjectDetail = lazy(() =>
+  import('./pages/ProjectDetail').then((m) => ({ default: m.ProjectDetail }))
+);
 const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })));
 const Pricing = lazy(() => import('./pages/Pricing').then((m) => ({ default: m.Pricing })));
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
@@ -37,6 +40,7 @@ const AnimatedRoutes = () => {
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
           <Route path="/works" element={<Works />} />
+          <Route path="/works/:slug" element={<ProjectDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/contact" element={<Contact />} />
