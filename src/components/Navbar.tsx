@@ -1,20 +1,22 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Globe } from 'lucide-react';
 import { contacts } from '../data/contacts';
-
-const links = [
-  { name: 'Главная', path: '/' },
-  { name: 'О себе', path: '/about' },
-  { name: 'Работы', path: '/works' },
-  { name: 'Прайс', path: '/pricing' },
-  { name: 'Контакты', path: '/contact' },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export const Navbar = () => {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const { lang, toggleLang, t } = useLanguage();
+
+  const links = [
+    { name: t.nav.home, path: '/' },
+    { name: t.nav.about, path: '/about' },
+    { name: t.nav.works, path: '/works' },
+    { name: t.nav.pricing, path: '/pricing' },
+    { name: t.nav.contact, path: '/contact' },
+  ];
 
   useEffect(() => {
     setIsOpen(false);
@@ -42,7 +44,6 @@ export const Navbar = () => {
       window.removeEventListener('resize', handleResize);
     };
   }, [isOpen]);
-
   return (
     <motion.nav
       aria-label="Основная навигация"
@@ -60,7 +61,7 @@ export const Navbar = () => {
           ZELVO<span className="text-zelvo-green group-hover:animate-pulse">™</span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-7">
           {links.map((link) => {
             const isActive = location.pathname === link.path;
             return (
@@ -83,17 +84,39 @@ export const Navbar = () => {
               </Link>
             );
           })}
+
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label="Сменить язык интерфейса"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-gray-300 hover:border-zelvo-green/50 hover:text-zelvo-green transition-colors cursor-pointer"
+          >
+            <Globe size={13} className="text-zelvo-green" />
+            <span>{lang.toUpperCase()}</span>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? 'Закрыть меню' : 'Открыть меню'}
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-          className="md:hidden relative z-50 p-2.5 -mr-2 rounded-xl bg-white/5 border border-white/10 text-white hover:border-zelvo-green/50 hover:text-zelvo-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zelvo-green transition-colors cursor-pointer"
-        >
-          {isOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
+
+        <div className="flex md:hidden items-center gap-2 relative z-50">
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label="Сменить язык интерфейса"
+            className="px-2.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-zelvo-green cursor-pointer"
+          >
+            {lang.toUpperCase()}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? 'Закрыть меню' : 'Открыть меню'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            className="p-2.5 -mr-2 rounded-xl bg-white/5 border border-white/10 text-white hover:border-zelvo-green/50 hover:text-zelvo-green transition-colors cursor-pointer"
+          >
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -120,18 +143,14 @@ export const Navbar = () => {
                       to={link.path}
                       aria-current={isActive ? 'page' : undefined}
                       onClick={() => setIsOpen(false)}
-                      className={`flex items-center justify-between py-4 px-4 rounded-2xl text-2xl font-bold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zelvo-green transition-all ${
+                      className={`flex items-center justify-between py-4 px-4 rounded-2xl text-2xl font-bold tracking-tight transition-all ${
                         isActive
                           ? 'bg-zelvo-green/10 text-zelvo-green border border-zelvo-green/30'
                           : 'text-gray-300 hover:bg-white/5 hover:text-white'
                       }`}
                     >
                       <span>{link.name}</span>
-                      <ArrowUpRight
-                        size={20}
-                        aria-hidden="true"
-                        className={isActive ? 'text-zelvo-green' : 'text-gray-600'}
-                      />
+                      <ArrowUpRight size={20} className={isActive ? 'text-zelvo-green' : 'text-gray-600'} />
                     </Link>
                   </motion.div>
                 );
@@ -141,13 +160,13 @@ export const Navbar = () => {
             <div className="pt-6 border-t border-white/10 flex items-center justify-between">
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zelvo-green/10 border border-zelvo-green/30 text-zelvo-green text-xs font-medium">
                 <span className="w-2 h-2 rounded-full bg-zelvo-green animate-pulse" />
-                Открыт к заказам
+                {t.nav.status}
               </span>
               <a
                 href={contacts.telegram.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-gray-400 hover:text-zelvo-green rounded-md px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zelvo-green transition-colors"
+                className="text-sm text-gray-400 hover:text-zelvo-green transition-colors"
               >
                 {contacts.telegram.handle}
               </a>
