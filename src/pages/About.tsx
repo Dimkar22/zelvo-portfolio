@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ZLogo } from '../components/ZLogo';
 import { Layers, GraduationCap, Ear, ArrowUpRight } from 'lucide-react';
+import { contacts } from '../data/contacts';
 
 const skills = [
   'Figma',
@@ -13,8 +14,10 @@ const skills = [
 ];
 
 const profiles = [
-  { name: 'Telegram-канал', url: 'https://t.me/zelvo22' },
-  { name: 'WhatsApp', url: 'https://wa.me/79779673470' },
+  { name: contacts.telegram.label, url: contacts.telegram.url },
+  { name: contacts.telegramChannel.label, url: contacts.telegramChannel.url },
+  { name: contacts.whatsapp.label, url: contacts.whatsapp.url },
+  { name: contacts.email.label, url: contacts.email.url },
 ];
 
 export const About = () => {
@@ -30,8 +33,6 @@ export const About = () => {
           О СЕБЕ <span className="text-zelvo-green">.</span>
         </h1>
       </motion.div>
-
-      {/* Основной блок */}
       <div className="grid md:grid-cols-2 gap-12 mb-20">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -40,8 +41,8 @@ export const About = () => {
           className="space-y-6"
         >
           <p className="text-xl text-gray-300 leading-relaxed">
-            Привет! Я Дмитрий, студент направления графического дизайна. 
-            Я слабослышащий, поэтому визуальный язык для меня — основной способ общения и передачи смыслов. 
+            Привет! Я Дмитрий, студент направления графического дизайна.
+            Я слабослышащий, поэтому визуальный язык для меня — основной способ общения и передачи смыслов.
             Это помогает создавать чистый дизайн, который считывается с первого взгляда.
           </p>
 
@@ -51,8 +52,8 @@ export const About = () => {
               <h3 className="font-bold text-lg">Фокус: Айдентика и UI/UX</h3>
             </div>
             <p className="text-sm text-gray-400 leading-relaxed">
-              Развиваю собственную дизайн-практику под брендом ZELVO. Создаю логотипы, 
-              фирменные стили, постеры и современные интерфейсы, уделяя особое внимание 
+              Развиваю собственную дизайн-практику под брендом ZELVO. Создаю логотипы,
+              фирменные стили, постеры и современные интерфейсы, уделяя особое внимание
               типографике, сетке и логике взаимодействия.
             </p>
           </div>
@@ -80,7 +81,7 @@ export const About = () => {
             <div>
               <h4 className="font-bold text-white">Формат работы</h4>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Слабослышащий. Предпочитаю текстовую коммуникацию (Telegram, WhatsApp, Email). 
+                Слабослышащий. Предпочитаю текстовую коммуникацию (Telegram, WhatsApp, Email).
                 Всегда на связи, внимательно фиксирую ТЗ и этапность правок.
               </p>
             </div>
@@ -88,7 +89,6 @@ export const About = () => {
         </motion.div>
       </div>
 
-      {/* Навыки и инструменты */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -110,7 +110,6 @@ export const About = () => {
         </div>
       </motion.div>
 
-      {/* Канал и связь */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -124,8 +123,8 @@ export const About = () => {
             <a
               key={profile.name}
               href={profile.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={profile.url.startsWith('mailto:') ? undefined : '_blank'}
+              rel={profile.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 hover:border-zelvo-green/50 hover:text-zelvo-green transition-all"
             >
               <span>{profile.name}</span>
