@@ -2,25 +2,23 @@ import { motion } from 'framer-motion';
 import { ZLogo } from '../components/ZLogo';
 import { Layers, GraduationCap, Ear, ArrowUpRight, Sparkles } from 'lucide-react';
 import { contacts } from '../data/contacts';
-
-const skills = [
-  'Figma',
-  'Pixso',
-  'Android Studio',
-  'Бренд-айдентика',
-  'Типографика',
-  'UI/UX Дизайн',
-  'Инфографика',
-];
-
-const profiles = [
-  { name: contacts.telegram.label, url: contacts.telegram.url },
-  { name: contacts.telegramChannel.label, url: contacts.telegramChannel.url },
-  { name: contacts.whatsapp.label, url: contacts.whatsapp.url },
-  { name: contacts.email.label, url: contacts.email.url },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export const About = () => {
+  const { lang, t } = useLanguage();
+
+  const skills =
+    lang === 'en'
+      ? ['Figma', 'Pixso', 'Android Studio', 'Brand Identity', 'Typography', 'UI/UX Design', 'Infographics']
+      : ['Figma', 'Pixso', 'Android Studio', 'Бренд-айдентика', 'Типографика', 'UI/UX Дизайн', 'Инфографика'];
+
+  const profiles = [
+    { name: contacts.telegram.label, url: contacts.telegram.url },
+    { name: lang === 'en' ? 'Telegram Channel' : contacts.telegramChannel.label, url: contacts.telegramChannel.url },
+    { name: contacts.whatsapp.label, url: contacts.whatsapp.url },
+    { name: contacts.email.label, url: contacts.email.url },
+  ];
+
   return (
     <section className="min-h-screen px-6 py-32 max-w-5xl mx-auto">
       <motion.div
@@ -30,11 +28,10 @@ export const About = () => {
       >
         <ZLogo variant="outline" className="w-16 h-16 md:w-20 md:h-20" />
         <h1 className="text-5xl md:text-7xl font-black tracking-tight">
-          О СЕБЕ <span className="text-zelvo-green">.</span>
+          {t.about.title} <span className="text-zelvo-green">.</span>
         </h1>
       </motion.div>
 
-      {/* Стилизованная карточка-аватар основателя (№26) */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
@@ -45,8 +42,7 @@ export const About = () => {
           <div
             className="absolute inset-0 opacity-20"
             style={{
-              backgroundImage:
-                'radial-gradient(circle at 1px 1px, #39FF8B 1px, transparent 0)',
+              backgroundImage: 'radial-gradient(circle at 1px 1px, #39FF8B 1px, transparent 0)',
               backgroundSize: '12px 12px',
             }}
           />
@@ -56,13 +52,13 @@ export const About = () => {
         <div className="text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zelvo-green/10 border border-zelvo-green/30 text-zelvo-green text-xs font-semibold mb-3">
             <Sparkles size={13} />
-            Основатель ZELVO™
+            {t.about.badge}
           </div>
           <h2 className="text-2xl md:text-3xl font-black text-white mb-2">
-            Дмитрий · Графический и UI/UX-дизайнер
+            {t.about.headline}
           </h2>
           <p className="text-sm md:text-base text-gray-400 max-w-2xl">
-            Москва · Работаю удалённо по всему миру. Проектирую айдентику, интерфейсы и графику, где каждый элемент работает на смысл.
+            {t.about.location}
           </p>
         </div>
       </motion.div>
@@ -73,22 +69,14 @@ export const About = () => {
           transition={{ delay: 0.2 }}
           className="space-y-6"
         >
-          <p className="text-xl text-gray-300 leading-relaxed">
-            Привет! Я Дмитрий, графический и UI/UX-дизайнер с профильной академической базой.
-            Я слабослышащий, поэтому визуальный язык для меня — основной способ общения и передачи смыслов.
-            Это помогает создавать чистый дизайн, который считывается с первого взгляда.
-          </p>
+          <p className="text-xl text-gray-300 leading-relaxed">{t.about.bio}</p>
 
           <div className="p-6 rounded-xl bg-zelvo-gray/50 border border-white/5">
             <div className="flex items-center gap-3 mb-3">
               <Layers className="text-zelvo-green w-5 h-5" />
-              <h3 className="font-bold text-lg">Фокус: Айдентика и UI/UX</h3>
+              <h3 className="font-bold text-lg">{t.about.focusTitle}</h3>
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed">
-              Развиваю собственную дизайн-практику под брендом ZELVO. Создаю логотипы,
-              фирменные стили, постеры и современные интерфейсы, уделяя особое внимание
-              типографике, сетке и логике взаимодействия.
-            </p>
+            <p className="text-sm text-gray-400 leading-relaxed">{t.about.focusDesc}</p>
           </div>
         </motion.div>
 
@@ -101,22 +89,17 @@ export const About = () => {
           <div className="flex items-start gap-4">
             <GraduationCap className="text-zelvo-green w-6 h-6 mt-1 shrink-0" />
             <div>
-              <h4 className="font-bold text-white">Образование</h4>
-              <p className="text-gray-400 text-sm">Графический дизайн</p>
-              <p className="text-gray-500 text-xs mt-1">
-                Композиция, типографика, брендинг и цифровое проектирование.
-              </p>
+              <h4 className="font-bold text-white">{t.about.eduTitle}</h4>
+              <p className="text-gray-400 text-sm">{t.about.eduSub}</p>
+              <p className="text-gray-500 text-xs mt-1">{t.about.eduDesc}</p>
             </div>
           </div>
 
           <div className="flex items-start gap-4">
             <Ear className="text-zelvo-green w-6 h-6 mt-1 shrink-0" />
             <div>
-              <h4 className="font-bold text-white">Формат работы</h4>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Слабослышащий. Предпочитаю текстовую коммуникацию (Telegram, WhatsApp, Email).
-                Всегда на связи, внимательно фиксирую ТЗ и этапность правок.
-              </p>
+              <h4 className="font-bold text-white">{t.about.workTitle}</h4>
+              <p className="text-gray-400 text-sm leading-relaxed">{t.about.workDesc}</p>
             </div>
           </div>
         </motion.div>
@@ -129,7 +112,7 @@ export const About = () => {
         className="mb-16"
       >
         <h2 className="text-xl font-bold uppercase tracking-widest text-zelvo-green mb-8">
-          Инструменты и направления
+          {t.about.skillsTitle}
         </h2>
         <div className="flex flex-wrap gap-3">
           {skills.map((skill) => (
@@ -149,7 +132,7 @@ export const About = () => {
         transition={{ delay: 0.5 }}
       >
         <h2 className="text-xl font-bold uppercase tracking-widest text-zelvo-green mb-8">
-          Канал и быстрая связь
+          {t.about.linksTitle}
         </h2>
         <div className="flex flex-wrap gap-3">
           {profiles.map((profile) => (
