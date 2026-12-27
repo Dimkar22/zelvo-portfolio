@@ -1,6 +1,7 @@
 import { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { LanguageProvider } from './context/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
@@ -12,6 +13,7 @@ const ProjectDetail = lazy(() =>
 const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })));
 const Pricing = lazy(() => import('./pages/Pricing').then((m) => ({ default: m.Pricing })));
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
+const Privacy = lazy(() => import('./pages/Privacy').then((m) => ({ default: m.Privacy })));
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })));
 
 const PageLoader = () => (
@@ -22,18 +24,15 @@ const PageLoader = () => (
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
-
   useEffect(() => {
     document.body.style.overflow = '';
     document.documentElement.style.overflow = '';
     window.scrollTo(0, 0);
   }, [pathname]);
-
   return null;
 };
 const AnimatedRoutes = () => {
   const location = useLocation();
-
   return (
     <Suspense fallback={<PageLoader />}>
       <AnimatePresence mode="wait">
@@ -44,6 +43,7 @@ const AnimatedRoutes = () => {
           <Route path="/about" element={<About />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </AnimatePresence>
@@ -53,21 +53,23 @@ const AnimatedRoutes = () => {
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-zelvo-green focus:text-zelvo-dark focus:font-bold focus:shadow-lg"
-        >
-          Перейти к основному содержимому
-        </a>
-        <ScrollToTop />
-        <Navbar />
-        <main id="main-content" className="pt-20 min-h-screen">
-          <AnimatedRoutes />
-        </main>
-        <Footer />
-      </BrowserRouter>
-    </MotionConfig>
+    <LanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-zelvo-green focus:text-zelvo-dark focus:font-bold focus:shadow-lg"
+          >
+            Перейти к основному содержимому
+          </a>
+          <ScrollToTop />
+          <Navbar />
+          <main id="main-content" className="pt-20 min-h-screen">
+            <AnimatedRoutes />
+          </main>
+          <Footer />
+        </BrowserRouter>
+      </MotionConfig>
+    </LanguageProvider>
   );
 }
