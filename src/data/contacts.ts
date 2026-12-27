@@ -2,7 +2,7 @@ export const contacts = {
   telegram: {
     label: 'Telegram',
     handle: '@Dimkar22',
-    url: 'https://t.me',
+    url: 'https://t.me/Dimkar22',
     note: 'Предпочитаю текст • Быстрый ответ',
   },
   telegramChannel: {
