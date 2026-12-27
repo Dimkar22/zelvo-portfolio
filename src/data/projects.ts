@@ -4,6 +4,7 @@ export interface Project {
   category: 'ui/ux' | 'branding';
   tag?: string;
   image: string;
+  gallery?: string[];
   description: string;
   task: string;
   process: string;
@@ -19,6 +20,11 @@ export const projects: Project[] = [
     title: 'ZELVO Brand Identity',
     category: 'branding',
     image: `${basePath}zelvo-identity.jpg`,
+    gallery: [
+      `${basePath}zelvo-identity.jpg`,
+      // `${basePath}zelvo-grid.jpg`,
+      // `${basePath}zelvo-mockups.jpg`,
+    ],
     description: 'Визуальная система персональной дизайн-практики: знак, сетка, палитра и цифровые носители.',
     task: 'Создать запоминающийся визуальный образ независимого дизайнера, который выделяется в цифровой среде и легко масштабируется от фавикона до презентаций.',
     process: 'Проанализировал визуальные коды современных дизайн-студий, собрал мудборд на основе технологичного минимализма и построил геометрическую сетку знака Z.',
@@ -31,6 +37,11 @@ export const projects: Project[] = [
     category: 'branding',
     tag: 'Концепт',
     image: `${basePath}kinetic-posters.jpg`,
+    gallery: [
+      `${basePath}kinetic-posters.jpg`,
+      // `${basePath}kinetic-grid.jpg`,
+      // `${basePath}kinetic-stories.jpg`,
+    ],
     description: 'Серия типографических постеров и айдентика для локального дропа уличной одежды.',
     task: 'Разработать серию промо-постеров и базовый стиль для запуска капсульной коллекции в социальных сетях и печатном формате.',
     process: 'Изучил уличную графику и брутализм, протестировал 8 вариантов модульных сеток и комбинаций акцидентных заголовков с техническими метаданными.',
@@ -43,6 +54,11 @@ export const projects: Project[] = [
     category: 'ui/ux',
     tag: 'Концепт',
     image: `${basePath}nova-fintech.jpg`,
+    gallery: [
+      `${basePath}nova-fintech.jpg`,
+      // `${basePath}nova-screens.jpg`,
+      // `${basePath}nova-uikit.jpg`,
+    ],
     description: 'Концепт мобильного приложения для учета личных финансов и контроля подписок.',
     task: 'Спроектировать понятный интерфейс финансового трекера без перегруженных банковских таблиц, чтобы пользователь видел остаток бюджета за 3 секунды.',
     process: 'Спроектировал пользовательский путь от добавления траты до ежемесячной аналитики, собрал вайрфреймы ключевых экранов в Figma.',
@@ -55,6 +71,10 @@ export const projects: Project[] = [
     category: 'branding',
     tag: 'Учебный концепт',
     image: `${basePath}ozon-infographic.jpg`,
+    gallery: [
+      `${basePath}ozon-infographic.jpg`,
+      // `${basePath}ozon-details.jpg`,
+    ],
     description: 'Учебный концепт: образовательная инфографика о работе маркетплейса, этапах оформления заказа и правилах цифровой безопасности.',
     task: 'Наглядно и доступно объяснить новым пользователям принцип работы онлайн-маркетплейса, пошаговый алгоритм покупки и базовые правила защиты данных.',
     process: 'Структурировал текстовый материал на 4 смысловых блока, выделил ключевые действия и подобрал визуальные метафоры для каждого шага.',
