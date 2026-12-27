@@ -3,6 +3,9 @@ export interface Project {
   title: string;
   category: 'ui/ux' | 'branding';
   tag?: string;
+  role: string;
+  duration: string;
+  tools: string[];
   image: string;
   gallery?: string[];
   description: string;
@@ -19,6 +22,9 @@ export const projects: Project[] = [
     id: 1,
     title: 'ZELVO Brand Identity',
     category: 'branding',
+    role: 'Арт-дирекшн, айдентика, дизайн-система',
+    duration: '10 дней',
+    tools: ['Figma', 'Adobe Illustrator'],
     image: `${basePath}zelvo-identity.jpg`,
     gallery: [
       `${basePath}zelvo-identity.jpg`,
@@ -36,6 +42,9 @@ export const projects: Project[] = [
     title: 'KINETIC Streetwear',
     category: 'branding',
     tag: 'Концепт',
+    role: 'Графический дизайн, типографика, вёрстка',
+    duration: '5 дней',
+    tools: ['Adobe Illustrator', 'Adobe Photoshop', 'Figma'],
     image: `${basePath}kinetic-posters.jpg`,
     gallery: [
       `${basePath}kinetic-posters.jpg`,
@@ -53,6 +62,9 @@ export const projects: Project[] = [
     title: 'NOVA FinTech App',
     category: 'ui/ux',
     tag: 'Концепт',
+    role: 'UX-проектирование, UI-дизайн, UI Kit',
+    duration: '7 дней',
+    tools: ['Figma'],
     image: `${basePath}nova-fintech.jpg`,
     gallery: [
       `${basePath}nova-fintech.jpg`,
@@ -70,6 +82,9 @@ export const projects: Project[] = [
     title: 'OZON — интернет-магазин и цифровые услуги',
     category: 'branding',
     tag: 'Учебный концепт',
+    role: 'Информационный дизайн, инфографика',
+    duration: '4 дня',
+    tools: ['Adobe Illustrator', 'Figma'],
     image: `${basePath}ozon-infographic.jpg`,
     gallery: [
       `${basePath}ozon-infographic.jpg`,
