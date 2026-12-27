@@ -1,7 +1,19 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, ArrowRight, Send, Sparkles, Layers, Image as ImageIcon, ShoppingBag, FileText } from 'lucide-react';
+import {
+  Check,
+  ArrowRight,
+  Send,
+  Sparkles,
+  Layers,
+  Image as ImageIcon,
+  ShoppingBag,
+  FileText,
+  MessageSquare,
+  Mail,
+} from 'lucide-react';
 import { OrderModal } from '../components/OrderModal';
+import { contacts } from '../data/contacts';
 
 const packages = [
   {
@@ -54,6 +66,7 @@ const singleServices = [
     icon: FileText,
   },
 ];
+
 const taskOptions = [
   'Фирменный стиль / Логотип',
   'Оформление соцсетей (VK / TG)',
@@ -84,16 +97,19 @@ export const Pricing = () => {
   const [briefDeadline, setBriefDeadline] = useState(deadlineOptions[1]);
   const [briefNote, setBriefNote] = useState('');
 
-    const handleSendBrief = () => {
-    const lines = [
+  const buildBriefText = () =>
+    [
       'Привет, Дмитрий! Хочу обсудить задачу по дизайну:',
       `• Услуга: ${briefTask}`,
       `• Исходники: ${briefAssets}`,
       `• Сроки: ${briefDeadline}`,
       briefNote.trim() ? `• Детали: ${briefNote.trim()}` : '',
-    ].filter(Boolean);
+    ]
+      .filter(Boolean)
+      .join('\n');
 
-    const tgLink = 'https://' + 't.me/Dimkar22?text=' + encodeURIComponent(lines.join('\n'));
+  const handleSendBrief = () => {
+    const tgLink = `${contacts.telegram.url}?text=${encodeURIComponent(buildBriefText())}`;
     window.open(tgLink, '_blank', 'noopener,noreferrer');
   };
 
@@ -159,6 +175,7 @@ export const Pricing = () => {
           </motion.div>
         ))}
       </div>
+
       <div className="mb-24">
         <div className="flex items-center gap-3 mb-8">
           <Sparkles className="text-zelvo-green w-5 h-5" />
@@ -212,6 +229,7 @@ export const Pricing = () => {
             Отметьте параметры задачи — я сформирую готовое текстовое сообщение для Telegram.
           </p>
         </div>
+
         <div className="grid md:grid-cols-3 gap-6 mb-6">
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
@@ -272,13 +290,35 @@ export const Pricing = () => {
           />
         </div>
 
-               <button
-          type="button"
-          onClick={handleSendBrief}
-          className="w-full sm:w-auto px-8 py-4 rounded-xl bg-zelvo-green text-zelvo-dark font-bold inline-flex items-center justify-center gap-2.5 hover:shadow-[0_0_30px_rgba(57,255,139,0.4)] transition-all cursor-pointer"
-        >
-          Отправить бриф в Telegram <Send size={18} />
-        </button>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-6 border-t border-white/10">
+          <button
+            type="button"
+            onClick={handleSendBrief}
+            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-zelvo-green text-zelvo-dark font-bold inline-flex items-center justify-center gap-2.5 hover:shadow-[0_0_30px_rgba(57,255,139,0.4)] transition-all cursor-pointer"
+          >
+            Отправить бриф в {contacts.telegram.label} <Send size={18} />
+          </button>
+
+          <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400">
+            <span>Или напишите напрямую:</span>
+            <a
+              href={`${contacts.whatsapp.url}?text=${encodeURIComponent(buildBriefText())}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 rounded-lg bg-white/5 border border-white/10 text-white hover:border-zelvo-green/50 inline-flex items-center gap-1.5 transition-colors"
+            >
+              <MessageSquare size={14} className="text-zelvo-green" />
+              {contacts.whatsapp.label}
+            </a>
+            <a
+              href={`${contacts.email.url}?subject=${encodeURIComponent(`Заказ дизайна: ${briefTask}`)}&body=${encodeURIComponent(buildBriefText())}`}
+              className="px-3.5 py-2 rounded-lg bg-white/5 border border-white/10 text-white hover:border-zelvo-green/50 inline-flex items-center gap-1.5 transition-colors"
+            >
+              <Mail size={14} className="text-zelvo-green" />
+              {contacts.email.handle}
+            </a>
+          </div>
+        </div>
       </div>
 
       <OrderModal
@@ -290,3 +330,4 @@ export const Pricing = () => {
     </section>
   );
 };
+
