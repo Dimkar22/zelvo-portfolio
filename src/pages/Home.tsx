@@ -36,7 +36,6 @@ export const Home = () => {
 
   return (
     <div className="relative overflow-hidden">
-      {/* Фоновые градиенты */}
       <div className="fixed inset-0 z-0 pointer-events-none bg-zelvo-dark/80 backdrop-blur-3xl">
         <motion.div
           animate={{ scale: 1.15, opacity: 0.45 }}
@@ -49,6 +48,57 @@ export const Home = () => {
           className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-emerald-500/10 rounded-full blur-[120px]"
         />
       </div>
+      <section className="relative z-10 flex flex-col justify-center min-h-screen px-6 pt-28 pb-16">
+        <motion.div
+          style={{ rotateX, rotateY, transformPerspective: 1000 }}
+          className="max-w-7xl mx-auto w-full"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, y: -20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="mb-8"
+          >
+            <ZLogo variant="gradient" className="w-24 h-24 md:w-32 md:h-32" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
+          >
+            <div className="flex items-center gap-3 mb-5">
+              <Sparkles className="text-zelvo-green w-4 h-4 shrink-0" />
+              <span className="text-zelvo-green font-medium tracking-widest text-xs uppercase">
+                Independent Design Practice
+              </span>
+            </div>
+
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[1.02] tracking-tight mb-6 max-w-5xl">
+              Дизайн, который помогает брендам{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-zelvo-green via-emerald-400 to-teal-300">
+                выделяться.
+              </span>
+            </h1>
+
+            <p className="text-lg md:text-2xl text-gray-400 max-w-2xl font-light leading-relaxed mb-8">
+              Создаю визуальные решения для бизнеса, брендов и цифровых продуктов.
+            </p>
+
+            <div className="flex flex-wrap gap-2.5 mb-12">
+              {['Branding', 'Graphic Design', 'UI/UX', 'Digital'].map((tag, index) => (
+                <span
+                  key={tag}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium border ${
+                    index === 0
+                      ? 'bg-zelvo-green/10 border-zelvo-green/30 text-zelvo-green'
+                      : 'bg-white/5 border-white/10 text-gray-300'
+                  }`}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
             <div className="p-6 md:p-8 rounded-2xl bg-white/[0.03] border border-white/10 max-w-3xl mb-10 backdrop-blur-md">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h2 className="text-xl md:text-2xl font-bold text-white">
@@ -93,7 +143,6 @@ export const Home = () => {
         </motion.div>
       </section>
 
-      {/* Превью 3 лучших работ (№1) */}
       <section className="relative z-10 max-w-7xl mx-auto px-6 py-20 border-t border-white/10">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
@@ -124,7 +173,6 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* Отзывы и оценки (№28) */}
       <ReviewsSection />
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
