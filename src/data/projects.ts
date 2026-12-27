@@ -1,7 +1,7 @@
 export interface Project {
   id: number;
   title: string;
-  category: 'ui/ux' | 'branding';
+  category: 'ui/ux' | 'branding' | 'infographic';
   tag?: string;
   role: string;
   duration: string;
@@ -80,7 +80,7 @@ export const projects: Project[] = [
   {
     id: 4,
     title: 'OZON — интернет-магазин и цифровые услуги',
-    category: 'branding',
+    category: 'infographic',
     tag: 'Учебный концепт',
     role: 'Информационный дизайн, инфографика',
     duration: '4 дня',
