@@ -8,6 +8,7 @@ const categories = [
   { id: 'all', label: 'Все работы' },
   { id: 'branding', label: 'Брендинг' },
   { id: 'ui/ux', label: 'UI/UX Дизайн' },
+  { id: 'infographic', label: 'Инфографика' },
 ] as const;
 
 export const Works = () => {
